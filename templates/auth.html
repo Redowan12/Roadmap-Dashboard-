@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DevPath — Login</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #06080e;
+  --surface: #0d1018;
+  --surface2: #131720;
+  --surface3: #1a2030;
+  --border: rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.11);
+  --text: #e8eaf0;
+  --muted: #4a5470;
+  --muted2: #7a86a0;
+  --accent: #7c6fff;
+  --accent2: #ff6b8a;
+  --accent3: #00d4aa;
+  --yellow: #fbbf24;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── BACKGROUND ── */
+.bg-mesh {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(124,111,255,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 80%, rgba(255,107,138,0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(0,212,170,0.04) 0%, transparent 60%),
+    var(--bg);
+  pointer-events: none;
+}
+
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+/* ── FLOATING ORBS ── */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.12;
+  pointer-events: none;
+  animation: orbFloat ease-in-out infinite;
+}
+.orb-1 { width: 400px; height: 400px; background: var(--accent); top: -100px; left: -100px; animation-duration: 18s; }
+.orb-2 { width: 300px; height: 300px; background: var(--accent2); bottom: -50px; right: -50px; animation-duration: 22s; animation-delay: -8s; }
+.orb-3 { width: 200px; height: 200px; background: var(--accent3); top: 50%; left: 60%; animation-duration: 15s; animation-delay: -4s; }
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 15px) scale(0.95); }
+}
+
+/* ── LAYOUT ── */
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: 440px;
+}
+
+/* ── BRAND ── */
+.brand {
+  text-align: center;
+  margin-bottom: 36px;
+  animation: fadeDown 0.6s ease both;
+}
+
+.brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(124,111,255,0.2), rgba(255,107,138,0.15));
+  border: 1px solid rgba(124,111,255,0.3);
+  font-size: 28px;
+  margin-bottom: 14px;
+  box-shadow: 0 0 40px rgba(124,111,255,0.15);
+}
+
+.brand-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #a89fff 0%, #7c6fff 40%, #ff6b8a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.brand-tagline {
+  font-size: 13px;
+  color: var(--muted2);
+  letter-spacing: 0.3px;
+}
+
+/* ── CARD ── */
+.card {
+  background: rgba(13, 16, 24, 0.85);
+  border: 1px solid var(--border2);
+  border-radius: 22px;
+  padding: 32px;
+  backdrop-filter: blur(20px);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.04) inset,
+    0 40px 80px rgba(0,0,0,0.6),
+    0 0 60px rgba(124,111,255,0.06);
+  animation: fadeUp 0.6s ease 0.1s both;
+}
+
+/* ── TABS ── */
+.tabs {
+  display: flex;
+  background: var(--surface3);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 28px;
+  position: relative;
+}
+
+.tab-slider {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  height: calc(100% - 8px);
+  background: var(--accent);
+  border-radius: 9px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(124,111,255,0.4);
+}
+
+.tab-slider.right { transform: translateX(100%); }
+
+.tab-btn {
+  flex: 1;
+  padding: 9px;
+  text-align: center;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  transition: color 0.3s;
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: none;
+  color: var(--muted2);
+  user-select: none;
+}
+
+.tab-btn.active { color: #fff; }
+
+/* ── FORM ── */
+.form { display: none; animation: fadeIn 0.3s ease; }
+.form.active { display: block; }
+
+.fgroup { margin-bottom: 16px; }
+
+.fgroup label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted2);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.input-wrap { position: relative; }
+
+.input-wrap .icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.fgroup input {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 11px;
+  padding: 11px 14px 11px 40px;
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+  font-family: 'DM Sans', sans-serif;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.fgroup input:focus {
+  border-color: var(--accent);
+  background: rgba(124,111,255,0.05);
+  box-shadow: 0 0 0 3px rgba(124,111,255,0.12);
+}
+
+.fgroup input::placeholder { color: var(--muted); }
+
+/* ── BUTTON ── */
+.btn-primary {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(135deg, #7c6fff, #9d6fff);
+  border: none;
+  border-radius: 11px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.3px;
+  transition: opacity 0.2s, transform 0.1s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(124,111,255,0.35);
+  margin-top: 8px;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.btn-primary:hover { opacity: 0.92; box-shadow: 0 12px 32px rgba(124,111,255,0.45); }
+.btn-primary:hover::before { opacity: 1; }
+.btn-primary:active { transform: scale(0.98); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.btn-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── ERROR ── */
+.auth-err {
+  min-height: 18px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--accent2);
+  text-align: center;
+  padding: 0 4px;
+  transition: opacity 0.2s;
+}
+
+.auth-success {
+  min-height: 18px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--accent3);
+  text-align: center;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.divider span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ── FEATURES ── */
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-top: 24px;
+  animation: fadeUp 0.6s ease 0.3s both;
+}
+
+.feature-chip {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted2);
+  transition: border-color 0.2s;
+}
+
+.feature-chip:hover { border-color: var(--border2); }
+
+.feature-chip .fi { font-size: 18px; display: block; margin-bottom: 4px; }
+
+/* ── FOOTER ── */
+.auth-footer {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 11px;
+  color: var(--muted);
+  animation: fadeUp 0.6s ease 0.4s both;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 480px) {
+  .card { padding: 24px 20px; border-radius: 18px; }
+  .brand-name { font-size: 26px; }
+  .features { grid-template-columns: 1fr 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-mesh"></div>
+<div class="bg-grid"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="page">
+  <div class="container">
+
+    <!-- Brand -->
+    <div class="brand">
+      <div class="brand-icon">🚀</div>
+      <div class="brand-name">DevPath</div>
+      <div class="brand-tagline">Your structured developer learning journey</div>
+    </div>
+
+    <!-- Card -->
+    <div class="card">
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <div class="tab-slider" id="tabSlider"></div>
+        <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">Login</button>
+        <button class="tab-btn" id="tabReg" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <div class="form active" id="loginForm">
+        <div class="fgroup">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <span class="icon">✉️</span>
+            <input type="email" id="loginEmail" placeholder="you@email.com"
+              onkeydown="if(event.key==='Enter')doLogin()" autocomplete="email">
+          </div>
+        </div>
+        <div class="fgroup">
+          <label>Password</label>
+          <div class="input-wrap">
+            <span class="icon">🔒</span>
+            <input type="password" id="loginPass" placeholder="••••••••"
+              onkeydown="if(event.key==='Enter')doLogin()" autocomplete="current-password">
+          </div>
+        </div>
+        <button class="btn-primary" onclick="doLogin()" id="loginBtn">
+          <div class="btn-text">
+            <div class="spinner" id="loginSpinner"></div>
+            <span id="loginBtnText">Login to DevPath</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Register Form -->
+      <div class="form" id="regForm">
+        <div class="fgroup">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <span class="icon">✉️</span>
+            <input type="email" id="regEmail" placeholder="you@email.com"
+              onkeydown="if(event.key==='Enter')doRegister()" autocomplete="email">
+          </div>
+        </div>
+        <div class="fgroup">
+          <label>Password</label>
+          <div class="input-wrap">
+            <span class="icon">🔒</span>
+            <input type="password" id="regPass" placeholder="Min. 6 characters"
+              onkeydown="if(event.key==='Enter')doRegister()" autocomplete="new-password">
+          </div>
+        </div>
+        <button class="btn-primary" onclick="doRegister()" id="regBtn">
+          <div class="btn-text">
+            <div class="spinner" id="regSpinner"></div>
+            <span id="regBtnText">Create Free Account</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="auth-err" id="authErr"></div>
+
+    </div>
+
+    <!-- Features -->
+    <div class="features">
+      <div class="feature-chip">
+        <span class="fi">🗺️</span>
+        7 Roadmaps
+      </div>
+      <div class="feature-chip">
+        <span class="fi">🔥</span>
+        Streak Track
+      </div>
+      <div class="feature-chip">
+        <span class="fi">💬</span>
+        Community
+      </div>
+    </div>
+
+    <div class="auth-footer">
+      Free forever · No credit card needed · Start learning today
+    </div>
+
+  </div>
+</div>
+
+<script>
+let currentTab = 'login';
+
+function switchTab(tab) {
+  currentTab = tab;
+  const isLogin = tab === 'login';
+
+  document.getElementById('loginForm').classList.toggle('active', isLogin);
+  document.getElementById('regForm').classList.toggle('active', !isLogin);
+  document.getElementById('tabLogin').classList.toggle('active', isLogin);
+  document.getElementById('tabReg').classList.toggle('active', !isLogin);
+  document.getElementById('tabSlider').classList.toggle('right', !isLogin);
+  document.getElementById('authErr').textContent = '';
+
+  // Focus first input
+  setTimeout(() => {
+    const input = isLogin
+      ? document.getElementById('loginEmail')
+      : document.getElementById('regEmail');
+    input.focus();
+  }, 100);
+}
+
+function setLoading(type, loading) {
+  const btn     = document.getElementById(type + 'Btn');
+  const spinner = document.getElementById(type + 'Spinner');
+  const text    = document.getElementById(type + 'BtnText');
+
+  btn.disabled = loading;
+  spinner.style.display = loading ? 'block' : 'none';
+  text.textContent = loading
+    ? 'Please wait...'
+    : type === 'login' ? 'Login to DevPath' : 'Create Free Account';
+}
+
+function showError(msg) {
+  const el = document.getElementById('authErr');
+  el.textContent = msg;
+  el.style.opacity = '0';
+  requestAnimationFrame(() => { el.style.opacity = '1'; });
+}
+
+async function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass  = document.getElementById('loginPass').value;
+
+  if (!email || !pass) { showError('Please fill in all fields'); return; }
+
+  setLoading('login', true);
+  showError('');
+
+  try {
+    const r = await fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ email, password: pass })
+    });
+    const d = await r.json();
+    if (d.success) {
+      document.getElementById('loginBtnText').textContent = '✓ Logging in...';
+      setTimeout(() => { window.location.href = '/'; }, 300);
+    } else {
+      showError(d.error || 'Invalid email or password');
+      setLoading('login', false);
+    }
+  } catch (e) {
+    showError('Connection error. Please try again.');
+    setLoading('login', false);
+  }
+}
+
+async function doRegister() {
+  const email = document.getElementById('regEmail').value.trim();
+  const pass  = document.getElementById('regPass').value;
+
+  if (!email || !pass) { showError('Please fill in all fields'); return; }
+  if (pass.length < 6) { showError('Password must be at least 6 characters'); return; }
+  if (!email.includes('@')) { showError('Please enter a valid email'); return; }
+
+  setLoading('reg', true);
+  showError('');
+
+  try {
+    const r = await fetch('/api/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ email, password: pass })
+    });
+    const d = await r.json();
+    if (d.success) {
+      document.getElementById('regBtnText').textContent = '✓ Account created!';
+      setTimeout(() => { window.location.href = '/'; }, 400);
+    } else {
+      showError(d.error || 'Registration failed');
+      setLoading('reg', false);
+    }
+  } catch (e) {
+    showError('Connection error. Please try again.');
+    setLoading('reg', false);
+  }
+}
+
+// Already logged in হলে redirect
+(async function () {
+  try {
+    const r = await fetch('/api/me', { credentials: 'include' });
+    const d = await r.json();
+    if (d.logged_in) window.location.href = '/';
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

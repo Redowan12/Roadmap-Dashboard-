@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevPath — Learning Roadmap Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="static/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="/static/js/tracks.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+
+
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="logo-wrap">
+    <h1>DevPath</h1>
+    <p>Your learning companion</p>
+  </div>
+
+  <div id="streakPill" class="streak-pill" style="display:none">
+    <span class="streak-fire">🔥</span>
+    <span class="streak-num" id="streakNum">0</span>
+    <span class="streak-label">day streak</span>
+  </div>
+
+  <div class="user-bar">
+    <div class="user-bar-top">
+      <div class="avatar" id="sAvatar" onclick="showProfile()" title="Edit profile">?</div>
+      <div class="user-info">
+        <div class="user-display-name" id="sDisplayName">—</div>
+        <div class="user-email-txt" id="sEmail">—</div>
+      </div>
+      <button class="btn-out" onclick="doLogout()">Logout</button>
+    </div>
+    <div class="xp-bar-wrap">
+      <div class="xp-label">
+        <span>Level <span id="userLevel">1</span></span>
+        <span><span id="userXP">0</span> XP</span>
+      </div>
+      <div class="xp-track">
+        <div class="xp-fill" id="xpBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-nav" id="sidebarNav">
+    <div class="nav-section-label">Dashboard</div>
+    <div class="nav-analytics" id="navProfile" onclick="showProfile()">
+      <div class="nav-analytics-icon">👤</div>
+      <div class="nav-analytics-title">Profile</div>
+    </div>
+    <div class="nav-analytics" id="navAnalytics" onclick="showAnalytics()">
+      <div class="nav-analytics-icon">📊</div>
+      <div class="nav-analytics-title">Analytics</div>
+    </div>
+
+    <div class="nav-section-label">Community</div>
+    <div class="nav-analytics" id="navDM" onclick="showDMList()">
+      <div class="nav-analytics-icon">💬</div>
+      <div class="nav-analytics-title">
+        Messages
+        <span id="dmBadge" style="display:none;background:var(--accent2);color:#fff;border-radius:10px;padding:1px 6px;font-size:9px">0</span>
+      </div>
+    </div>
+
+    <div class="nav-section-label">Roadmaps</div>
+    <div id="navTracks"></div>
+  </div>
+
+  <div class="lang-bar">
+   
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title" id="topbarTitle">Analytics</div>
+    <div class="stat-chips">
+      <div class="chip green"><span>Done</span><strong id="tsDone">0</strong></div>
+      <div class="chip"><span>Total</span><strong id="tsTotal">0</strong></div>
+      <div class="chip purple"><span>Progress</span><strong id="tsPct">0%</strong></div>
+    </div>
+  </div>
+  <div class="progress-line"><div class="progress-line-fill" id="topProgFill" style="width:0%"></div></div>
+
+  <div class="content">
+
+    <!-- ANALYTICS PAGE -->
+    <div class="analytics-page active" id="analyticsPage">
+      <div class="quote-card">
+        <div class="quote-icon">💡</div>
+        <div>
+          <div class="quote-text" id="quoteText">Loading your daily motivation...</div>
+          <div class="quote-author" id="quoteAuthor"></div>
+        </div>
+      </div>
+      <div class="analytics-hero">
+        <div class="hero-card streak">
+          <div class="hero-icon">🔥</div>
+          <div class="hero-label">Current Streak</div>
+          <div class="hero-val" id="heroStreak">0</div>
+          <div class="hero-sub">days in a row</div>
+        </div>
+        <div class="hero-card longest">
+          <div class="hero-icon">⚡</div>
+          <div class="hero-label">Longest Streak</div>
+          <div class="hero-val" id="heroLongest">0</div>
+          <div class="hero-sub">best ever</div>
+        </div>
+        <div class="hero-card done">
+          <div class="hero-icon">✅</div>
+          <div class="hero-label">Topics Done</div>
+          <div class="hero-val" id="heroDone">0</div>
+          <div class="hero-sub" id="heroTotal">of 0 total</div>
+        </div>
+        <div class="hero-card total">
+          <div class="hero-icon">📅</div>
+          <div class="hero-label">Est. Completion</div>
+          <div class="hero-val" id="heroEta" style="font-size:18px;padding-top:4px">—</div>
+          <div class="hero-sub">at current pace</div>
+        </div>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card full">
+          <div class="chart-title">Activity Heatmap</div>
+          <div class="chart-sub">Topics completed per day — last 52 weeks</div>
+          <div class="heatmap-wrap">
+            <div style="display:flex">
+              <div class="hm-days" id="hmDays"></div>
+              <div>
+                <div class="hm-months" id="hmMonths"></div>
+                <div class="heatmap-grid" id="heatmapGrid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Daily Completions — Last 30 Days</div>
+          <div class="chart-wrap"><canvas id="barChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Cumulative Progress</div>
+          <div class="chart-wrap"><canvas id="lineChart"></canvas></div>
+        </div>
+      </div>
+      <div class="chart-card" style="margin-bottom:24px">
+        <div class="chart-title">Progress by Track</div>
+        <div class="donuts-grid" id="donutsGrid"></div>
+      </div>
+      <div class="chart-card" style="margin-bottom:0">
+        <div class="chart-title">🏆 Achievements</div>
+        <div style="margin-bottom:16px"></div>
+        <div class="badges-grid" id="badgesGrid"></div>
+      </div>
+    </div>
+
+    <!-- ROADMAP PAGE -->
+    <div class="roadmap-page" id="roadmapPage"></div>
+
+    <!-- MESSAGES PAGE -->
+    <div class="chat-page" id="dmListPage" style="display:none">
+      <div class="chat-layout">
+
+        <!-- LEFT -->
+        <div class="chat-left">
+          <div class="chat-left-header">
+            <div class="chat-left-title">💬 Messages</div>
+            <input type="text" class="chat-search" id="chatSearch"
+              placeholder="Search..." oninput="filterChatList(this.value)">
+          </div>
+
+          <div class="chat-tabs">
+            <button class="chat-tab-btn active" id="tabDirect" onclick="switchMsgTab('direct')">Direct</button>
+            <button class="chat-tab-btn" id="tabGroups" onclick="switchMsgTab('groups')">Groups</button>
+          </div>
+
+          <div id="directList" class="chat-list"></div>
+          <div id="groupList" class="chat-list" style="display:none"></div>
+
+          <div class="chat-new-btn-wrap" id="newDmWrap">
+            <button class="chat-new-btn" onclick="showNewChatOverlay()">+ New Conversation</button>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="chat-right" id="chatRight">
+
+          <!-- Empty state -->
+          <div class="chat-empty" id="chatEmpty">
+            <div class="chat-empty-icon">💬</div>
+            <div class="chat-empty-title">Your Messages</div>
+            <div class="chat-empty-sub">Select a conversation or group to start chatting</div>
+          </div>
+
+          <!-- New chat overlay -->
+          <div class="new-chat-overlay" id="newChatOverlay">
+            <div class="new-chat-header">
+              <button class="new-chat-back" onclick="hideNewChatOverlay()">← Back</button>
+              <span style="font-size:13px;font-weight:600">Start New Chat</span>
+            </div>
+            <div style="padding:12px 16px;flex-shrink:0">
+              <input type="text" class="chat-search" id="newChatSearch"
+                placeholder="Search by name or email..."
+                oninput="filterNewChatList(this.value)"
+                style="width:100%">
+            </div>
+            <div id="allUsersList" class="chat-list" style="flex:1"></div>
+          </div>
+
+          <!-- Inline chat -->
+          <div class="inline-chat" id="inlineChat">
+            <div class="inline-chat-header">
+              <div class="inline-chat-avatar" id="inlineAvatar">?</div>
+              <div style="flex:1;min-width:0">
+                <div class="inline-chat-name" id="inlineName"></div>
+                <div class="inline-chat-sub" id="inlineSub">● Online</div>
+              </div>
+            </div>
+            <div class="chat-messages-wrap" id="inlineMessages"></div>
+            <div class="chat-input-bar">
+              <input type="text" class="chat-input" id="inlineInput"
+                placeholder="Type a message..."
+                onkeydown="if(event.key==='Enter')sendInlineMsg()">
+              <button class="chat-send-btn" onclick="sendInlineMsg()">Send ➤</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE PAGE -->
+    <div class="profile-page" id="profilePage">
+      <div class="profile-page-content">
+        <div class="chart-card" style="margin-bottom:20px">
+          <div class="chart-title">👤 Edit Profile</div>
+          <div style="display:flex;align-items:center;gap:20px;margin-bottom:20px;margin-top:8px">
+            <div id="profileAvatarPreview" onclick="document.getElementById('avatarInput').click()"
+              style="width:80px;height:80px;border-radius:50%;
+              background:linear-gradient(135deg,var(--accent),var(--accent2));
+              display:flex;align-items:center;justify-content:center;
+              font-size:28px;font-weight:700;color:#fff;cursor:pointer;
+              overflow:hidden;border:3px solid var(--border2);flex-shrink:0;
+              transition:opacity .2s" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">?
+            </div>
+            <div>
+              <div style="font-size:13px;font-weight:600;margin-bottom:4px">Profile Picture</div>
+              <div style="font-size:11px;color:var(--muted2);margin-bottom:8px">Click to upload. Max 2MB, JPG/PNG</div>
+              <input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="handleAvatarUpload(event)">
+              <button onclick="document.getElementById('avatarInput').click()"
+                style="font-size:11px;padding:5px 12px;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;color:var(--text);cursor:pointer;margin-right:6px">📷 Upload</button>
+              <button onclick="removeAvatar()"
+                style="font-size:11px;padding:5px 12px;background:none;border:1px solid var(--border2);border-radius:8px;color:var(--muted2);cursor:pointer">✕ Remove</button>
+            </div>
+          </div>
+          <div style="margin-bottom:12px">
+            <label style="font-size:11px;color:var(--muted2);margin-bottom:5px;display:block;letter-spacing:.5px;text-transform:uppercase">Display Name</label>
+            <input type="text" id="displayNameInput" placeholder="Your name"
+              style="width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:9px;padding:10px 12px;color:var(--text);font-size:13px;outline:none;font-family:'DM Sans',sans-serif;max-width:400px"
+              onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border2)'">
+          </div>
+          <button onclick="saveProfile()"
+            style="padding:9px 20px;background:linear-gradient(135deg,var(--accent),#9d6fff);border:none;border-radius:10px;color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif">
+            💾 Save Profile
+          </button>
+          <div id="profileSaveMsg" style="font-size:11px;color:var(--accent3);margin-top:8px;min-height:16px"></div>
+        </div>
+
+        <div class="chart-card" style="margin-bottom:20px">
+          <div class="chart-title">📋 Account Info</div>
+          <p style="margin-bottom:8px;font-size:13px"><strong>Email:</strong> <span id="pEmail"></span></p>
+          <p style="margin-bottom:8px;font-size:13px"><strong>User ID:</strong> <span id="pUserId"></span></p>
+          <p style="margin-bottom:8px;font-size:13px"><strong>Current Streak:</strong> <span id="pStreak"></span> 🔥</p>
+          <p style="font-size:13px"><strong>Longest Streak:</strong> <span id="pLongest"></span></p>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title">📊 Progress Summary</div>
+          <p style="margin-bottom:8px;font-size:13px"><strong>Total Done:</strong> <span id="pDone"></span></p>
+          <p style="margin-bottom:8px;font-size:13px"><strong>Total Tasks:</strong> <span id="pTotal"></span></p>
+          <p style="font-size:13px"><strong>Completion:</strong> <span id="pPercent"></span>%</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div class="toast" id="toastWrap"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<script>
+// ═══════════════════════════════════════════════
+//  SOUND SYSTEM
+// ═══════════════════════════════════════════════
+const SFX = {
+  ctx: null,
+  init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); },
+  play(type) {
+    this.init();
+    const c = this.ctx, g = c.createGain();
+    g.connect(c.destination);
+    switch(type) {
+      case 'complete': {
+        const o = c.createOscillator(); o.connect(g); o.type = 'sine';
+        o.frequency.setValueAtTime(523, c.currentTime);
+        o.frequency.exponentialRampToValueAtTime(784, c.currentTime + 0.1);
+        g.gain.setValueAtTime(0.3, c.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.4);
+        o.start(c.currentTime); o.stop(c.currentTime + 0.4); break;
+      }
+      case 'levelup': {
+        [523,659,784,1047].forEach((freq,i) => {
+          const o = c.createOscillator(), og = c.createGain();
+          o.connect(og); og.connect(c.destination); o.type = 'triangle';
+          o.frequency.setValueAtTime(freq, c.currentTime + i * 0.12);
+          og.gain.setValueAtTime(0, c.currentTime + i * 0.12);
+          og.gain.linearRampToValueAtTime(0.3, c.currentTime + i * 0.12 + 0.05);
+          og.gain.exponentialRampToValueAtTime(0.001, c.currentTime + i * 0.12 + 0.25);
+          o.start(c.currentTime + i * 0.12); o.stop(c.currentTime + i * 0.12 + 0.3);
+        }); break;
+      }
+      case 'badge': {
+        [784,988,1175].forEach((freq,i) => {
+          const o = c.createOscillator(), og = c.createGain();
+          o.connect(og); og.connect(c.destination); o.type = 'sine';
+          o.frequency.setValueAtTime(freq, c.currentTime + i * 0.15);
+          og.gain.setValueAtTime(0, c.currentTime + i * 0.15);
+          og.gain.linearRampToValueAtTime(0.25, c.currentTime + i * 0.15 + 0.05);
+          og.gain.exponentialRampToValueAtTime(0.001, c.currentTime + i * 0.15 + 0.35);
+          o.start(c.currentTime + i * 0.15); o.stop(c.currentTime + i * 0.15 + 0.4);
+        }); break;
+      }
+      case 'save': {
+        const o = c.createOscillator(); o.connect(g); o.type = 'sine';
+        o.frequency.setValueAtTime(440, c.currentTime);
+        g.gain.setValueAtTime(0.1, c.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.08);
+        o.start(c.currentTime); o.stop(c.currentTime + 0.08); break;
+      }
+      case 'uncheck': {
+        const o = c.createOscillator(); o.connect(g); o.type = 'sine';
+        o.frequency.setValueAtTime(400, c.currentTime);
+        o.frequency.exponentialRampToValueAtTime(250, c.currentTime + 0.15);
+        g.gain.setValueAtTime(0.15, c.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.2);
+        o.start(c.currentTime); o.stop(c.currentTime + 0.2); break;
+      }
+      case 'msg': {
+        const o = c.createOscillator(); o.connect(g); o.type = 'sine';
+        o.frequency.setValueAtTime(880, c.currentTime);
+        o.frequency.exponentialRampToValueAtTime(1100, c.currentTime + 0.08);
+        g.gain.setValueAtTime(0.2, c.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.3);
+        o.start(c.currentTime); o.stop(c.currentTime + 0.3); break;
+      }
+    }
+  }
+};
+
+// ═══════════════════════════════════════════════
+//  DATA
+// ═══════════════════════════════════════════════
+const QUOTES = [
+  {text:"The secret of getting ahead is getting started.", author:"Mark Twain"},
+  {text:"It does not matter how slowly you go as long as you do not stop.", author:"Confucius"},
+  {text:"An investment in knowledge pays the best interest.", author:"Benjamin Franklin"},
+  {text:"The expert in anything was once a beginner.", author:"Helen Hayes"},
+  {text:"Code is like humor. When you have to explain it, it's bad.", author:"Cory House"},
+  {text:"First, solve the problem. Then, write the code.", author:"John Johnson"},
+  {text:"Experience is the name everyone gives to their mistakes.", author:"Oscar Wilde"},
+  {text:"Java is to JavaScript what car is to carpet.", author:"Chris Heilmann"},
+  {text:"Talk is cheap. Show me the code.", author:"Linus Torvalds"},
+  {text:"Programs must be written for people to read, and only incidentally for machines to execute.", author:"Harold Abelson"},
+  {text:"Consistency is the foundation of virtue.", author:"Francis Bacon"},
+  {text:"Small daily improvements are the key to staggering long-term results.", author:"Robin Sharma"},
+];
+
+const BADGES_DEF = [
+  {id:'first_step',   icon:'🌱', name:'First Step',     desc:'Complete your first topic'},
+  {id:'ten_done',     icon:'🎯', name:'Sharpshooter',   desc:'Complete 10 topics'},
+  {id:'fifty_done',   icon:'🚀', name:'Rocket Launch',  desc:'Complete 50 topics'},
+  {id:'hundred_done', icon:'💯', name:'Century Club',   desc:'Complete 100 topics'},
+  {id:'streak_3',     icon:'🔥', name:'On Fire',        desc:'3-day streak'},
+  {id:'streak_7',     icon:'⚡', name:'Week Warrior',   desc:'7-day streak'},
+  {id:'streak_30',    icon:'💎', name:'Diamond Habit',  desc:'30-day streak'},
+  {id:'java_done',    icon:'☕', name:'Java Master',    desc:'Finish Java track'},
+  {id:'ds_done',      icon:'📊', name:'Data Wizard',    desc:'Finish Data Science track'},
+  {id:'ml_done',      icon:'🤖', name:'ML Engineer',    desc:'Finish ML track'},
+  {id:'ai_done',      icon:'🧠', name:'AI Builder',     desc:'Finish AI Engineer track'},
+  {id:'webdev_done',  icon:'🌐', name:'Web Developer',  desc:'Finish Web Dev track'},
+  {id:'python_done',  icon:'🐍', name:'Python Pro',     desc:'Finish Python track'},
+  {id:'cyber_done',   icon:'🔐', name:'Cyber Guardian', desc:'Finish Cybersecurity track'},
+  {id:'all_tracks',   icon:'👑', name:'Polyglot King',  desc:'Finish all tracks'},
+];
+
+// ═══════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════
+let lang = 'en', currentView = 'analytics';
+let progressData = {}, activityData = [], earnedBadges = new Set();
+let streakCurrent = 0, streakLongest = 0;
+let barChartInst = null, lineChartInst = null;
+let saveTimer = null;
+let userXP = 0, userLevel = 1;
+let userDisplayName = '', userAvatarData = '';
+
+// Chat state
+const socket = io();
+let myUserId = null;
+let allUsers = [];
+let activeChatType = null;  // 'dm' | 'group'
+let activeChatId   = null;
+let activeOtherUser = null;
+let currentMsgTab = 'direct';
+
+function t(obj) { return (typeof obj === 'object' && obj !== null) ? (obj[lang] || obj['en']) : obj; }
+
+// ═══════════════════════════════════════════════
+//  LOGOUT
+// ═══════════════════════════════════════════════
+async function doLogout() {
+  await fetch('/api/logout', { method: 'POST', credentials: 'include' });
+  window.location.href = '/auth';
+}
+
+// ═══════════════════════════════════════════════
+//  DATA LOADING
+// ═══════════════════════════════════════════════
+async function loadProgress() {
+  const r = await fetch('/api/progress', { credentials: 'include' });
+  if (r.ok) progressData = await r.json();
+}
+
+async function loadStreak() {
+  const r = await fetch('/api/streak', { credentials: 'include' });
+  if (r.ok) { const d = await r.json(); streakCurrent = d.current; streakLongest = d.longest; }
+  document.getElementById('streakNum').textContent = streakCurrent;
+  document.getElementById('streakPill').style.display = streakCurrent > 0 ? 'flex' : 'none';
+}
+
+async function loadActivity() {
+  const r = await fetch('/api/activity', { credentials: 'include' });
+  if (r.ok) activityData = await r.json();
+}
+
+async function loadBadges() {
+  const r = await fetch('/api/badges', { credentials: 'include' });
+  if (r.ok) { const d = await r.json(); earnedBadges = new Set(d.map(b => b.badge_id)); }
+}
+
+async function loadUserStats() {
+  const r = await fetch('/api/profile', { credentials: 'include' });
+  if (r.ok) {
+    const d = await r.json();
+    userXP = d.xp; userLevel = d.level;
+    userDisplayName = d.display_name || '';
+    userAvatarData = d.avatar_data || '';
+    updateXPUI();
+    updateAvatarUI();
+  }
+}
+
+async function loadUsers() {
+  const r = await fetch('/api/users', { credentials: 'include' });
+  if (r.ok) allUsers = await r.json();
+}
+
+// ═══════════════════════════════════════════════
+//  PROGRESS HELPERS
+// ═══════════════════════════════════════════════
+function getKey(trackId, pi, wi, di) { return `${trackId}_p${pi}w${wi}d${di}`; }
+function getP(key) { return progressData[key] || { done: false, start_date: '', note: '' }; }
+
+function getTotalDone() {
+  let total = 0, done = 0;
+  TRACKS.forEach(tr => tr.phases.forEach((ph, pi) => ph.weeks.forEach((wk, wi) => wk.days.forEach((d, di) => {
+    total++; if (getP(getKey(tr.id, pi, wi, di)).done) done++;
+  }))));
+  return { total, done };
+}
+
+function getTrackStats(tr) {
+  let total = 0, done = 0;
+  tr.phases.forEach((ph, pi) => ph.weeks.forEach((wk, wi) => wk.days.forEach((d, di) => {
+    total++; if (getP(getKey(tr.id, pi, wi, di)).done) done++;
+  })));
+  return { total, done };
+}
+
+function getPhaseStats(tr, pi) {
+  let total = 0, done = 0;
+  tr.phases[pi].weeks.forEach((wk, wi) => wk.days.forEach((d, di) => {
+    total++; if (getP(getKey(tr.id, pi, wi, di)).done) done++;
+  }));
+  return { total, done };
+}
+
+function updateXPUI() {
+  document.getElementById('userXP').textContent = userXP;
+  document.getElementById('userLevel').textContent = userLevel;
+  const nextLevelXP = (userLevel * userLevel) * 50;
+  const prevLevelXP = ((userLevel - 1) * (userLevel - 1)) * 50;
+  const progress = nextLevelXP === prevLevelXP ? 0 : ((userXP - prevLevelXP) / (nextLevelXP - prevLevelXP)) * 100;
+  document.getElementById('xpBar').style.width = Math.min(100, Math.max(0, progress)) + '%';
+}
+
+function updateAvatarUI() {
+  const el = document.getElementById('sAvatar');
+  const email = document.getElementById('sEmail').textContent;
+  const initial = (userDisplayName || email || '?')[0].toUpperCase();
+  if (userAvatarData) {
+    el.innerHTML = `<img src="${userAvatarData}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`;
+  } else {
+    el.innerHTML = initial;
+  }
+  document.getElementById('sDisplayName').textContent = userDisplayName || email.split('@')[0] || '—';
+}
+
+async function saveProgress(trackId, pi, wi, di, updates) {
+  const key = getKey(trackId, pi, wi, di);
+  progressData[key] = { ...getP(key), ...updates };
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    const p = progressData[key];
+    await fetch('/api/progress', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+      body: JSON.stringify({ track_id: trackId, day_id: `p${pi}w${wi}d${di}`, done: p.done, start_date: p.start_date, note: p.note })
+    });
+    showToast('saved', '✓', 'Saved', 'Progress updated');
+  }, 700);
+}
+
+async function addXP(amount) {
+  const r = await fetch('/api/add-xp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify({ xp: amount }) });
+  const d = await r.json();
+  const oldLevel = userLevel;
+  userXP = d.xp; userLevel = d.level; updateXPUI();
+  if (userLevel > oldLevel) { SFX.play('levelup'); showToast('badge', '🎉', 'Level Up!', 'You reached level ' + userLevel); launchConfetti(); }
+}
+
+// ═══════════════════════════════════════════════
+//  BADGE CHECKING
+// ═══════════════════════════════════════════════
+async function checkBadges() {
+  const { total, done } = getTotalDone();
+  const checks = [
+    { id: 'first_step', cond: done >= 1, name: 'First Step', icon: '🌱' },
+    { id: 'ten_done', cond: done >= 10, name: 'Sharpshooter', icon: '🎯' },
+    { id: 'fifty_done', cond: done >= 50, name: 'Rocket Launch', icon: '🚀' },
+    { id: 'hundred_done', cond: done >= 100, name: 'Century Club', icon: '💯' },
+    { id: 'streak_3', cond: streakCurrent >= 3, name: 'On Fire', icon: '🔥' },
+    { id: 'streak_7', cond: streakCurrent >= 7, name: 'Week Warrior', icon: '⚡' },
+    { id: 'streak_30', cond: streakCurrent >= 30, name: 'Diamond Habit', icon: '💎' },
+  ];
+  const trackMap = { 'java-full': 'java_done', 'java-spring': 'java_done', 'data-science': 'ds_done', 'ml-only': 'ml_done', 'ai-engineer': 'ai_done', 'webdev': 'webdev_done', 'python': 'python_done', 'cybersecurity': 'cyber_done' };
+  TRACKS.forEach(tr => {
+    const { total, done } = getTrackStats(tr);
+    if (done === total && total > 0 && trackMap[tr.id]) {
+      const bid = trackMap[tr.id];
+      checks.push({ id: bid, cond: true, name: BADGES_DEF.find(b => b.id === bid)?.name || '', icon: BADGES_DEF.find(b => b.id === bid)?.icon || '🏆' });
+    }
+  });
+  const allDone = TRACKS.every(tr => { const { total, done } = getTrackStats(tr); return done === total && total > 0; });
+  if (allDone) checks.push({ id: 'all_tracks', cond: true, name: 'Polyglot King', icon: '👑' });
+  for (const c of checks) {
+    if (c.cond && !earnedBadges.has(c.id)) {
+      const r = await fetch('/api/badges', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify({ badge_id: c.id }) });
+      const d = await r.json();
+      if (d.new) { earnedBadges.add(c.id); SFX.play('badge'); showToast('badge', c.icon, 'Badge Unlocked!', c.name); launchConfetti(); }
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════
+//  SIDEBAR
+// ═══════════════════════════════════════════════
+function buildSidebar() {
+  const wrap = document.getElementById('navTracks');
+  wrap.innerHTML = '';
+  TRACKS.forEach(tr => {
+    const { total, done } = getTrackStats(tr);
+    const pct = total ? Math.round(done / total * 100) : 0;
+    const el = document.createElement('div');
+    el.className = 'nav-item' + (currentView === tr.id ? ' active' : '');
+    el.id = 'nav-' + tr.id;
+    el.innerHTML = `
+      <div class="nav-dot" style="background:${tr.color}"></div>
+      <div class="nav-title">${t(tr).title}</div>
+      <div class="nav-right">
+        <div class="nav-pct">${pct}%</div>
+        <div class="nav-days-lbl">${t(tr).days || ''}</div>
+      </div>`;
+    el.onclick = () => showTrack(tr.id);
+    wrap.appendChild(el);
+  });
+  document.getElementById('navAnalytics').className = 'nav-analytics' + (currentView === 'analytics' ? ' active' : '');
+  document.getElementById('navDM').className = 'nav-analytics' + (currentView === 'dm' ? ' active' : '');
+  document.getElementById('navProfile').className = 'nav-analytics' + (currentView === 'profile' ? ' active' : '');
+}
+
+function updateTopBar() {
+  const { total, done } = getTotalDone();
+  document.getElementById('tsDone').textContent = done;
+  document.getElementById('tsTotal').textContent = total;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById('tsPct').textContent = pct + '%';
+  document.getElementById('topProgFill').style.width = pct + '%';
+}
+
+// ═══════════════════════════════════════════════
+//  PAGE SWITCHING
+// ═══════════════════════════════════════════════
+function hideAllPages() {
+  document.getElementById('analyticsPage').className = 'analytics-page';
+  document.getElementById('roadmapPage').className = 'roadmap-page';
+  document.getElementById('profilePage').style.display = 'none';
+  document.getElementById('dmListPage').style.display = 'none';
+
+  // Leave socket rooms
+  if (activeChatType === 'dm' && activeChatId) socket.emit('leave_dm', { conv_id: activeChatId });
+  if (activeChatType === 'group' && activeChatId) socket.emit('leave_track', { track_id: activeChatId });
+  activeChatType = null; activeChatId = null; activeOtherUser = null;
+}
+
+function showAnalytics() {
+  currentView = 'analytics';
+  hideAllPages();
+  document.getElementById('analyticsPage').className = 'analytics-page active';
+  document.getElementById('topbarTitle').textContent = 'Analytics & Progress';
+  buildSidebar(); updateTopBar(); renderAnalytics();
+}
+
+function showTrack(id) {
+  currentView = id;
+  const tr = TRACKS.find(t => t.id === id);
+  hideAllPages();
+  document.getElementById('roadmapPage').className = 'roadmap-page active';
+  document.getElementById('topbarTitle').textContent = t(tr).title;
+  buildSidebar(); updateTopBar(); renderRoadmap(id);
+}
+
+function showProfile() {
+  currentView = 'profile';
+  hideAllPages();
+  document.getElementById('profilePage').style.display = 'block';
+  document.getElementById('topbarTitle').textContent = 'Profile';
+  buildSidebar(); updateTopBar(); renderProfile();
+}
+
+async function showDMList() {
+  hideAllPages();
+  currentView = 'dm';
+  document.getElementById('dmListPage').style.display = 'block';
+  document.getElementById('topbarTitle').textContent = 'Messages';
+  buildSidebar(); updateTopBar();
+  showChatPanel('empty');
+  await Promise.all([loadConversations(), loadUsers()]);
+  if (currentMsgTab === 'groups') renderGroupList();
+}
+
+// ═══════════════════════════════════════════════
+//  CHAT PANEL HELPERS
+// ═══════════════════════════════════════════════
+function showChatPanel(which) {
+  document.getElementById('chatEmpty').style.display       = which === 'empty'  ? 'flex'  : 'none';
+  document.getElementById('newChatOverlay').style.display  = which === 'search' ? 'flex'  : 'none';
+  document.getElementById('inlineChat').style.display      = which === 'chat'   ? 'flex'  : 'none';
+}
+
+// ═══════════════════════════════════════════════
+//  TAB SWITCHING
+// ═══════════════════════════════════════════════
+function switchMsgTab(tab) {
+  currentMsgTab = tab;
+  const isDirect = tab === 'direct';
+  document.getElementById('directList').style.display  = isDirect ? 'block' : 'none';
+  document.getElementById('groupList').style.display   = isDirect ? 'none'  : 'block';
+  document.getElementById('newDmWrap').style.display   = isDirect ? 'block' : 'none';
+  document.getElementById('tabDirect').className = 'chat-tab-btn' + (isDirect ? ' active' : '');
+  document.getElementById('tabGroups').className = 'chat-tab-btn' + (isDirect ? '' : ' active');
+  if (!isDirect) renderGroupList();
+}
+
+// ═══════════════════════════════════════════════
+//  CONVERSATIONS LIST
+// ═══════════════════════════════════════════════
+async function loadConversations() {
+  const r = await fetch('/api/my-conversations', { credentials: 'include' });
+  if (!r.ok) return;
+  const convs = await r.json();
+  const wrap = document.getElementById('directList');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+
+  if (convs.length === 0) {
+    wrap.innerHTML = '<div style="padding:20px;text-align:center;font-size:12px;color:var(--muted2)">No conversations yet.<br>Click + New to start</div>';
+    return;
+  }
+
+  convs.forEach(c => {
+    const isActive = activeChatType === 'dm' && activeOtherUser && activeOtherUser.id === c.other_id;
+    const el = document.createElement('div');
+    el.className = 'chat-list-item' + (isActive ? ' active' : '');
+    el.setAttribute('data-name', (c.display_name || '').toLowerCase());
+    const initial = (c.display_name || '?')[0].toUpperCase();
+    const timeStr = c.last_time ? new Date(c.last_time).toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit' }) : '';
+
+    el.innerHTML = `
+      <div class="chat-item-avatar" style="position:relative">
+        ${c.avatar_data ? `<img src="${c.avatar_data}" style="width:100%;height:100%;object-fit:cover">` : initial}
+        ${c.unread > 0 ? `<div class="chat-item-unread">${c.unread}</div>` : ''}
+      </div>
+      <div class="chat-item-info">
+        <div class="chat-item-top">
+          <div class="chat-item-name ${c.unread > 0 ? 'unread' : ''}">${escapeHtml(c.display_name)}</div>
+          <div class="chat-item-time">${timeStr}</div>
+        </div>
+        <div class="chat-item-preview ${c.unread > 0 ? 'unread' : ''}">${escapeHtml(c.last_msg || 'Start a conversation')}</div>
+      </div>`;
+
+    el.onclick = () => openDMInline({ id: c.other_id, display_name: c.display_name, email: c.email, avatar_data: c.avatar_data });
+    wrap.appendChild(el);
+  });
+}
+
+function filterChatList(query) {
+  const q = query.toLowerCase();
+  if (currentMsgTab === 'direct') {
+    document.getElementById('directList').querySelectorAll('[data-name]').forEach(el => {
+      el.style.display = (el.getAttribute('data-name') || '').includes(q) ? '' : 'none';
+    });
+  }
+}
+
+// ═══════════════════════════════════════════════
+//  GROUP LIST
+// ═══════════════════════════════════════════════
+function renderGroupList() {
+  const wrap = document.getElementById('groupList');
+  wrap.innerHTML = '';
+  TRACKS.forEach(tr => {
+    const { total, done } = getTrackStats(tr);
+    const pct = total ? Math.round(done / total * 100) : 0;
+    const isActive = activeChatType === 'group' && activeChatId === tr.id;
+    const el = document.createElement('div');
+    el.className = 'chat-list-item' + (isActive ? ' active' : '');
+    el.innerHTML = `
+      <div style="width:40px;height:40px;border-radius:50%;background:${tr.color}22;
+        border:2px solid ${tr.color};display:flex;align-items:center;justify-content:center;
+        font-size:18px;flex-shrink:0">💬</div>
+      <div class="chat-item-info">
+        <div class="chat-item-top">
+          <div class="chat-item-name">${t(tr).title}</div>
+        </div>
+        <div class="chat-item-preview">${pct}% complete · Group Chat</div>
+      </div>`;
+    el.onclick = () => openGroupChat(tr.id, t(tr).title, tr.color);
+    wrap.appendChild(el);
+  });
+}
+
+// ═══════════════════════════════════════════════
+//  NEW CHAT OVERLAY
+// ═══════════════════════════════════════════════
+function showNewChatOverlay() {
+  showChatPanel('search');
+  renderAllUsers(allUsers);
+  document.getElementById('newChatSearch').focus();
+}
+
+function hideNewChatOverlay() {
+  if (activeChatId) showChatPanel('chat');
+  else showChatPanel('empty');
+}
+
+function renderAllUsers(users) {
+  const wrap = document.getElementById('allUsersList');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+  if (users.length === 0) {
+    wrap.innerHTML = '<div style="padding:20px;text-align:center;font-size:12px;color:var(--muted2)">No other users found</div>';
+    return;
+  }
+  users.forEach(u => {
+    const el = document.createElement('div');
+    el.className = 'chat-list-item';
+    const initial = (u.display_name || u.email)[0].toUpperCase();
+    el.innerHTML = `
+      <div class="chat-item-avatar">
+        ${u.avatar_data ? `<img src="${u.avatar_data}" style="width:100%;height:100%;object-fit:cover">` : initial}
+      </div>
+      <div class="chat-item-info">
+        <div class="chat-item-name">${escapeHtml(u.display_name || u.email.split('@')[0])}</div>
+        <div class="chat-item-preview">${escapeHtml(u.email)}</div>
+      </div>`;
+    el.onclick = () => { hideNewChatOverlay(); openDMInline(u); };
+    wrap.appendChild(el);
+  });
+}
+
+function filterNewChatList(query) {
+  const q = query.toLowerCase();
+  renderAllUsers(allUsers.filter(u =>
+    (u.display_name || '').toLowerCase().includes(q) || u.email.toLowerCase().includes(q)
+  ));
+}
+
+// ═══════════════════════════════════════════════
+//  OPEN DM
+// ═══════════════════════════════════════════════
+async function openDMInline(user) {
+  if (activeChatType === 'dm' && activeChatId) socket.emit('leave_dm', { conv_id: activeChatId });
+  if (activeChatType === 'group' && activeChatId) socket.emit('leave_track', { track_id: activeChatId });
+
+  activeChatType = 'dm';
+  activeChatId = null;
+  activeOtherUser = user;
+
+  showChatPanel('chat');
+
+  // Header
+  const initial = (user.display_name || user.email || '?')[0].toUpperCase();
+  const av = document.getElementById('inlineAvatar');
+  av.style.background = 'linear-gradient(135deg,var(--accent),var(--accent2))';
+  av.style.fontSize = '15px';
+  av.innerHTML = user.avatar_data
+    ? `<img src="${user.avatar_data}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`
+    : initial;
+  document.getElementById('inlineName').textContent = user.display_name || user.email.split('@')[0];
+  document.getElementById('inlineSub').textContent = '● Online';
+  document.getElementById('inlineInput').placeholder = 'Type a message...';
+
+  // Load messages
+  try {
+    const r = await fetch(`/api/dm/${user.id}`, { credentials: 'include' });
+    if (r.ok) {
+      const data = await r.json();
+      activeChatId = data.conv_id;
+      socket.emit('join_dm', { conv_id: activeChatId });
+      const wrap = document.getElementById('inlineMessages');
+      wrap.innerHTML = '';
+      data.messages.forEach(m => appendMsg(wrap, m));
+      wrap.scrollTop = wrap.scrollHeight;
+      await loadUnreadCount();
+      await loadConversations();
+    }
+  } catch (e) { console.error('DM load error:', e); }
+}
+
+async function openDM(user) {
+  if (currentView === 'dm') {
+    await openDMInline(user);
+  } else {
+    await showDMList();
+    setTimeout(() => openDMInline(user), 200);
+  }
+}
+
+// ═══════════════════════════════════════════════
+//  OPEN GROUP CHAT
+// ═══════════════════════════════════════════════
+async function openGroupChat(trackId, trackTitle, trackColor) {
+  if (activeChatType === 'dm' && activeChatId) socket.emit('leave_dm', { conv_id: activeChatId });
+  if (activeChatType === 'group' && activeChatId && activeChatId !== trackId) socket.emit('leave_track', { track_id: activeChatId });
+
+  activeChatType = 'group';
+  activeChatId = trackId;
+  activeOtherUser = null;
+
+  showChatPanel('chat');
+
+  // Header
+  const av = document.getElementById('inlineAvatar');
+  av.style.background = (trackColor || '#7c6fff') + '33';
+  av.style.fontSize = '20px';
+  av.innerHTML = '💬';
+  document.getElementById('inlineName').textContent = trackTitle;
+  document.getElementById('inlineSub').textContent = 'Group Chat';
+  document.getElementById('inlineInput').placeholder = 'Message the group...';
+
+  socket.emit('join_track', { track_id: trackId });
+
+  // Load history
+  try {
+    const r = await fetch(`/api/track-chat/${trackId}`, { credentials: 'include' });
+    if (r.ok) {
+      const msgs = await r.json();
+      const wrap = document.getElementById('inlineMessages');
+      wrap.innerHTML = '';
+      msgs.forEach(m => appendMsg(wrap, m));
+      wrap.scrollTop = wrap.scrollHeight;
+    }
+  } catch (e) { console.error('Group chat load error:', e); }
+
+  if (currentMsgTab === 'groups') renderGroupList();
+}
+
+async function openTrackChat(trackId, trackTitle) {
+  const tr = TRACKS.find(t => t.id === trackId);
+  const color = tr ? tr.color : '#7c6fff';
+  await showDMList();
+  switchMsgTab('groups');
+  await openGroupChat(trackId, trackTitle, color);
+}
+
+// ═══════════════════════════════════════════════
+//  SEND MESSAGE
+// ═══════════════════════════════════════════════
+async function sendInlineMsg() {
+  const input = document.getElementById('inlineInput');
+  const content = input.value.trim();
+  if (!content) return;
+  input.value = '';
+
+  if (activeChatType === 'dm' && activeChatId) {
+    socket.emit('send_dm', { conv_id: activeChatId, content });
+  } else if (activeChatType === 'group' && activeChatId) {
+    socket.emit('send_track_msg', { track_id: activeChatId, content });
+  }
+}
+
+// ═══════════════════════════════════════════════
+//  APPEND MESSAGE
+// ═══════════════════════════════════════════════
+function appendMsg(wrap, m) {
+  const isMine = m.sender_id === myUserId;
+  const el = document.createElement('div');
+  el.className = 'chat-msg' + (isMine ? ' mine' : '');
+  const initial = (m.sender_name || '?')[0].toUpperCase();
+  const time = new Date(m.sent_at).toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit' });
+  el.innerHTML = `
+    <div class="msg-avatar">
+      ${m.avatar ? `<img src="${m.avatar}" style="width:100%;height:100%;object-fit:cover">` : initial}
+    </div>
+    <div class="msg-content">
+      ${!isMine ? `<div class="msg-sender">${escapeHtml(m.sender_name)}</div>` : ''}
+      <div class="msg-bubble">${escapeHtml(m.content)}</div>
+      <div class="msg-time">${time}</div>
+    </div>`;
+  wrap.appendChild(el);
+}
+
+// ═══════════════════════════════════════════════
+//  SOCKET LISTENERS
+// ═══════════════════════════════════════════════
+socket.on('connect', () => {
+  if (activeChatType === 'dm' && activeChatId) socket.emit('join_dm', { conv_id: activeChatId });
+  if (activeChatType === 'group' && activeChatId) socket.emit('join_track', { track_id: activeChatId });
+});
+
+socket.on('new_dm', (data) => {
+  // সবসময় conversation list refresh করো
+  if(document.getElementById('conversationsList')){
+    loadConversations();
+  }
+  loadUnreadCount();
+
+  if(activeChatType === 'dm' && activeChatId === data.conv_id){
+    const wrap = document.getElementById('inlineMessages');
+    if(wrap){
+      appendMsg(wrap, data, 'dm');
+      wrap.scrollTop = wrap.scrollHeight;
+    }
+    if(data.sender_id !== myUserId) playMsgSound();
+  } else if(data.sender_id !== myUserId){
+    playMsgSound();
+    showToast('badge', '💬', 'New Message',
+      `${escapeHtml(data.sender_name)}: ${data.content.slice(0, 40)}${data.content.length > 40 ? '...' : ''}`);
+  }
+});
+
+socket.on('new_track_msg', (data) => {
+  if (activeChatType === 'group' && activeChatId === data.track_id) {
+    const wrap = document.getElementById('inlineMessages');
+    if (wrap) { appendMsg(wrap, data); wrap.scrollTop = wrap.scrollHeight; }
+    if (data.sender_id !== myUserId) SFX.play('msg');
+  } else if (data.sender_id !== myUserId) {
+    SFX.play('msg');
+    showToast('badge', '💬', 'Group Message', `${escapeHtml(data.sender_name)}: ${data.content.slice(0, 40)}${data.content.length > 40 ? '...' : ''}`);
+  }
+});
+
+// ═══════════════════════════════════════════════
+//  UNREAD COUNT
+// ═══════════════════════════════════════════════
+async function loadUnreadCount() {
+  const r = await fetch('/api/unread-count', { credentials: 'include' });
+  if (r.ok) {
+    const d = await r.json();
+    const badge = document.getElementById('dmBadge');
+    if (!badge) return;
+    if (d.count > 0) { badge.style.display = 'inline'; badge.textContent = d.count; }
+    else badge.style.display = 'none';
+  }
+}
+
+// প্রতি 10 সেকেন্ডে unread count + conversation refresh
+setInterval(() => {
+  if (!myUserId) return;
+  loadUnreadCount();
+  if (currentView === 'dm') loadConversations();
+}, 1000);
+
+// ═══════════════════════════════════════════════
+//  PROFILE
+// ═══════════════════════════════════════════════
+function handleAvatarUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) { showToast('saved', '❌', 'Error', 'Image too large. Max 2MB'); return; }
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    userAvatarData = e.target.result;
+    updateProfilePageAvatar();
+    updateAvatarUI();
+  };
+  reader.readAsDataURL(file);
+}
+
+function removeAvatar() {
+  userAvatarData = '';
+  updateProfilePageAvatar();
+  updateAvatarUI();
+}
+
+function updateProfilePageAvatar() {
+  const el = document.getElementById('profileAvatarPreview');
+  if (!el) return;
+  const email = document.getElementById('sEmail').textContent;
+  const initial = (userDisplayName || email || '?')[0].toUpperCase();
+  if (userAvatarData) {
+    el.innerHTML = `<img src="${userAvatarData}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+  } else {
+    el.innerHTML = initial;
+  }
+}
+
+
+async function saveProfile() {
+  const displayName = document.getElementById('displayNameInput').value.trim();
+  const msg = document.getElementById('profileSaveMsg');
+  msg.textContent = 'Saving...';
+  msg.style.color = 'var(--muted2)';
+  try {
+    const r = await fetch('/api/profile', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+      body: JSON.stringify({ display_name: displayName, avatar_data: userAvatarData })
+    });
+    const d = await r.json();
+    if (d.success) {
+      userDisplayName = displayName;
+      updateAvatarUI();
+      msg.style.color = 'var(--accent3)';
+      msg.textContent = '✓ Saved successfully!';
+      showToast('saved', '✓', 'Saved', 'Profile updated');
+      setTimeout(() => msg.textContent = '', 3000);
+    } else {
+      msg.style.color = 'var(--accent2)';
+      msg.textContent = d.error || 'Failed to save';
+    }
+  } catch (e) {
+    msg.style.color = 'var(--accent2)';
+    msg.textContent = 'Connection error';
+  }
+}
+
+function renderProfile() {
+  const { total, done } = getTotalDone();
+  const pct = total ? Math.round(done / total * 100) : 0;
+  const email = document.getElementById('sEmail').textContent;
+  document.getElementById('pEmail').textContent = email;
+  document.getElementById('pUserId').textContent = sessionStorage.getItem('user_id') || 'N/A';
+  document.getElementById('pStreak').textContent = streakCurrent;
+  document.getElementById('pLongest').textContent = streakLongest;
+  document.getElementById('pDone').textContent = done;
+  document.getElementById('pTotal').textContent = total;
+  document.getElementById('pPercent').textContent = pct;
+  const nameInput = document.getElementById('displayNameInput');
+  if (nameInput) nameInput.value = userDisplayName || '';
+  updateProfilePageAvatar();
+}
+
+// ═══════════════════════════════════════════════
+//  ANALYTICS RENDER
+// ═══════════════════════════════════════════════
+function showDailyQuote() {
+  const idx = new Date().getDay() % QUOTES.length;
+  const q = QUOTES[idx];
+  document.getElementById('quoteText').textContent = '"' + q.text + '"';
+  document.getElementById('quoteAuthor').textContent = '— ' + q.author;
+}
+
+function renderAnalytics() {
+  const { total, done } = getTotalDone();
+  document.getElementById('heroStreak').textContent = streakCurrent;
+  document.getElementById('heroLongest').textContent = streakLongest;
+  document.getElementById('heroDone').textContent = done;
+  document.getElementById('heroTotal').textContent = 'of ' + total + ' total';
+  if (done > 0 && activityData.length > 0) {
+    const rate = done / activityData.length;
+    const etaDays = Math.ceil((total - done) / rate);
+    const eta = new Date(); eta.setDate(eta.getDate() + etaDays);
+    document.getElementById('heroEta').textContent = eta.toLocaleDateString('en', { month: 'short', year: 'numeric' });
+  } else { document.getElementById('heroEta').textContent = '—'; }
+  renderHeatmap(); renderBarChart(); renderLineChart(); renderDonuts(); renderBadges();
+}
+
+function getTodayBD() { return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' }); }
+
+function renderHeatmap() {
+  const grid = document.getElementById('heatmapGrid');
+  grid.innerHTML = '';
+  const dateMap = {};
+  activityData.forEach(a => dateMap[a.date] = a.count);
+  const maxCount = Math.max(1, ...Object.values(dateMap));
+  const todayISO = getTodayBD();
+  const today = new Date(todayISO + 'T00:00:00');
+  const start = new Date(today); start.setDate(start.getDate() - 364);
+  start.setDate(start.getDate() - start.getDay());
+  let months = [], lastMonth = -1, cells = [];
+  const cur = new Date(start);
+  while (cur <= today) {
+    const iso = cur.toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' });
+    const cnt = dateMap[iso] || 0;
+    let lvl = 0; if (cnt > 0) lvl = Math.min(4, Math.ceil(cnt / maxCount * 4));
+    cells.push({ iso, lvl });
+    if (cur.getMonth() !== lastMonth) { months.push({ name: cur.toLocaleDateString('en', { month: 'short' }), idx: cells.length - 1 }); lastMonth = cur.getMonth(); }
+    cur.setDate(cur.getDate() + 1);
+  }
+  cells.forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'hm-cell' + (c.lvl > 0 ? ' l' + c.lvl : '');
+    el.title = c.iso + (c.lvl > 0 ? ' — ' + c.lvl + ' completion(s)' : '');
+    grid.appendChild(el);
+  });
+  document.getElementById('hmDays').innerHTML = ['', 'M', '', 'W', '', 'F', ''].map(d => `<div>${d}</div>`).join('');
+  const mEl = document.getElementById('hmMonths'); mEl.innerHTML = '';
+  months.forEach((m, i) => {
+    const spacer = document.createElement('div');
+    spacer.style.cssText = `width:${i === 0 ? Math.floor(m.idx / 7) * 15 : 15}px;text-align:left;font-size:9px;color:var(--muted)`;
+    spacer.textContent = m.name; mEl.appendChild(spacer);
+  });
+}
+
+function renderBarChart() {
+  const ctx = document.getElementById('barChart').getContext('2d');
+  if (barChartInst) { barChartInst.destroy(); barChartInst = null; }
+  const today = new Date(), labels = [], data = [], dateMap = {};
+  activityData.forEach(a => dateMap[a.date] = a.count);
+  for (let i = 29; i >= 0; i--) {
+    const d = new Date(today); d.setDate(d.getDate() - i);
+    const iso = d.toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' });
+    labels.push(i === 0 ? 'Today' : i === 1 ? 'Yesterday' : d.toLocaleDateString('en', { month: 'short', day: 'numeric' }));
+    data.push(dateMap[iso] || 0);
+  }
+  barChartInst = new Chart(ctx, {
+    type: 'bar',
+    data: { labels, datasets: [{ data, backgroundColor: data.map(v => v > 0 ? 'rgba(124,111,255,0.7)' : 'rgba(124,111,255,0.1)'), borderRadius: 4, borderSkipped: false }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#5a6480', font: { size: 9 }, maxTicksLimit: 8 }, grid: { display: false } }, y: { ticks: { color: '#5a6480', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.04)' }, beginAtZero: true } } }
+  });
+}
+
+function renderLineChart() {
+  const ctx = document.getElementById('lineChart').getContext('2d');
+  if (lineChartInst) { lineChartInst.destroy(); lineChartInst = null; }
+  const sorted = [...activityData].sort((a, b) => a.date.localeCompare(b.date));
+  let cum = 0; const labels = [], data = [];
+  sorted.forEach(a => { cum += a.count; labels.push(a.date.slice(5)); data.push(cum); });
+  if (labels.length === 0) { labels.push('Start'); data.push(0); }
+  lineChartInst = new Chart(ctx, {
+    type: 'line',
+    data: { labels, datasets: [{ data, borderColor: '#00d4aa', backgroundColor: 'rgba(0,212,170,0.08)', fill: true, tension: 0.4, pointRadius: 0, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#5a6480', font: { size: 9 }, maxTicksLimit: 8 }, grid: { display: false } }, y: { ticks: { color: '#5a6480', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.04)' }, beginAtZero: true } } }
+  });
+}
+
+function renderDonuts() {
+  const wrap = document.getElementById('donutsGrid'); wrap.innerHTML = '';
+  TRACKS.forEach(tr => {
+    const { total, done } = getTrackStats(tr);
+    const pct = total ? Math.round(done / total * 100) : 0;
+    const item = document.createElement('div'); item.className = 'donut-item';
+    const cid = 'donut-' + tr.id;
+    item.innerHTML = `<div class="donut-wrap"><canvas id="${cid}" width="80" height="80"></canvas><div class="donut-center" style="color:${tr.color}">${pct}%</div></div><div class="donut-name">${t(tr).title}</div>`;
+    wrap.appendChild(item);
+    setTimeout(() => {
+      const ctx = document.getElementById(cid).getContext('2d');
+      new Chart(ctx, { type: 'doughnut', data: { datasets: [{ data: [done, total - done], backgroundColor: [tr.color, 'rgba(255,255,255,0.05)'], borderWidth: 0, borderRadius: 4 }] }, options: { responsive: false, cutout: '72%', plugins: { legend: { display: false }, tooltip: { enabled: false } } } });
+    }, 50);
+  });
+}
+
+function renderBadges() {
+  const wrap = document.getElementById('badgesGrid'); wrap.innerHTML = '';
+  BADGES_DEF.forEach(b => {
+    const unlocked = earnedBadges.has(b.id);
+    const card = document.createElement('div');
+    card.className = 'badge-card' + (unlocked ? ' unlocked' : ' locked');
+    card.innerHTML = `<span class="badge-icon">${b.icon}</span><div class="badge-name">${b.name}</div><div class="badge-desc">${b.desc}</div>${unlocked ? '<div class="badge-earned">✓ Unlocked</div>' : ''}${unlocked ? '<div class="badge-glow"></div>' : ''}`;
+    wrap.appendChild(card);
+  });
+}
+
+// ═══════════════════════════════════════════════
+//  ROADMAP RENDER
+// ═══════════════════════════════════════════════
+function renderRoadmap(trackId) {
+  const tr = TRACKS.find(t => t.id === trackId);
+  const page = document.getElementById('roadmapPage');
+  page.innerHTML = '';
+
+  const chatBtn = document.createElement('button');
+  chatBtn.className = 'track-chat-btn';
+  chatBtn.innerHTML = `💬 ${t(tr).title} Group Chat`;
+  chatBtn.onclick = () => openTrackChat(tr.id, t(tr).title);
+  page.appendChild(chatBtn);
+
+  let globalDay = 1;
+  tr.phases.forEach((ph, pi) => {
+    const { total, done } = getPhaseStats(tr, pi);
+    const pct = total ? Math.round(done / total * 100) : 0;
+    const block = document.createElement('div'); block.className = 'phase-block';
+    const hdr = document.createElement('div'); hdr.className = 'phase-hdr';
+    hdr.innerHTML = `
+      <div class="phase-num-badge" style="background:${tr.color}22;color:${tr.color}">${pi + 1}</div>
+      <div class="phase-name">${t(ph).name}</div>
+      <div class="phase-right">
+        <div class="mini-bar"><div class="mini-fill" style="width:${pct}%;background:${tr.color}" id="mf-${trackId}-${pi}"></div></div>
+        <div class="mini-prog" id="mp-${trackId}-${pi}">${pct}%</div>
+        <div class="phase-arr" id="arr-${trackId}-${pi}">▶</div>
+      </div>`;
+    const body = document.createElement('div'); body.className = 'phase-body'; body.id = `pb-${trackId}-${pi}`;
+    const tip = document.createElement('div'); tip.className = 'phase-tip-bar'; tip.innerHTML = t(ph).tip || '';
+    body.appendChild(tip);
+    ph.weeks.forEach((wk, wi) => {
+      const ws = document.createElement('div'); ws.className = 'week-wrap';
+      const wl = document.createElement('div'); wl.className = 'week-lbl'; wl.textContent = t(wk);
+      ws.appendChild(wl);
+      wk.days.forEach((day, di) => {
+        const key = getKey(tr.id, pi, wi, di);
+        const prog = getP(key);
+        const dn = globalDay++;
+        const row = document.createElement('div');
+        row.className = 'day-row' + (prog.done ? ' done' : '');
+        row.id = 'row-' + key;
+        row.innerHTML = `
+          <input type="checkbox" id="chk-${key}" ${prog.done ? 'checked' : ''}>
+          <div class="day-body">
+            <div class="day-num">Day ${dn}</div>
+            <div class="day-task">${t(day)}</div>
+            <div class="day-meta">
+              <span style="font-size:10px;color:var(--muted2)">Start:</span>
+              <input type="date" id="date-${key}" value="${prog.start_date || ''}">
+              <button class="note-toggle-btn" onclick="toggleNote('${key}')">+ note</button>
+            </div>
+            <textarea class="note-ta${prog.note ? ' open' : ''}" id="note-${key}" placeholder="Your notes...">${prog.note || ''}</textarea>
+          </div>`;
+        ws.appendChild(row);
+        row.querySelector('#chk-' + key).addEventListener('change', async function() {
+          const isDone = this.checked;
+          SFX.play(isDone ? 'complete' : 'uncheck');
+          row.className = 'day-row' + (isDone ? ' done' : '');
+          await saveProgress(tr.id, pi, wi, di, { done: isDone });
+          if (isDone) { await addXP(10); await loadStreak(); await loadActivity(); await checkBadges(); }
+          updatePhaseBar(tr, pi, trackId); updateTopBar(); buildSidebar();
+          if (currentView === 'analytics') renderAnalytics();
+        });
+        row.querySelector('#date-' + key).addEventListener('change', function() { saveProgress(tr.id, pi, wi, di, { start_date: this.value }); });
+        row.querySelector('#note-' + key).addEventListener('input', function() { saveProgress(tr.id, pi, wi, di, { note: this.value }); });
+      });
+      body.appendChild(ws);
+    });
+    hdr.onclick = () => {
+      const isOpen = body.classList.toggle('open');
+      hdr.className = 'phase-hdr' + (isOpen ? ' open' : '');
+      document.getElementById(`arr-${trackId}-${pi}`).className = 'phase-arr' + (isOpen ? ' open' : '');
+    };
+    block.appendChild(hdr); block.appendChild(body); page.appendChild(block);
+  });
+}
+
+function updatePhaseBar(tr, pi, trackId) {
+  const { total, done } = getPhaseStats(tr, pi);
+  const pct = total ? Math.round(done / total * 100) : 0;
+  const mf = document.getElementById(`mf-${trackId}-${pi}`);
+  const mp = document.getElementById(`mp-${trackId}-${pi}`);
+  if (mf) mf.style.width = pct + '%';
+  if (mp) mp.textContent = pct + '%';
+}
+
+function toggleNote(key) { document.getElementById('note-' + key).classList.toggle('open'); }
+
+// ═══════════════════════════════════════════════
+//  LANGUAGE
+// ═══════════════════════════════════════════════
+function setLang(l) {
+  lang = l;
+  document.getElementById('btnEN').className = 'lang-btn' + (l === 'en' ? ' active' : '');
+  document.getElementById('btnBN').className = 'lang-btn' + (l === 'bn' ? ' active' : '');
+  buildSidebar();
+  if (currentView === 'analytics') renderAnalytics();
+  else if (TRACKS.find(tr => tr.id === currentView)) showTrack(currentView);
+}
+
+// ═══════════════════════════════════════════════
+//  TOAST & CONFETTI
+// ═══════════════════════════════════════════════
+function showToast(type, icon, title, msg) {
+  if (type === 'saved') SFX.play('save');
+  const wrap = document.getElementById('toastWrap');
+  const el = document.createElement('div');
+  el.className = 'toast-item ' + (type === 'badge' ? 'badge-pop' : 'saved');
+  el.innerHTML = `<div class="toast-icon">${icon}</div><div class="toast-msg"><strong>${title}</strong><span>${msg}</span></div>`;
+  wrap.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('show'));
+  setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 400); }, 2800);
+}
+
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  const particles = [], colors = ['#7c6fff', '#ff6b8a', '#00d4aa', '#fbbf24', '#38bdf8'];
+  for (let i = 0; i < 120; i++) {
+    particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height - canvas.height, w: Math.random() * 8 + 4, h: Math.random() * 4 + 2, color: colors[Math.floor(Math.random() * colors.length)], vx: (Math.random() - 0.5) * 4, vy: Math.random() * 4 + 2, rot: Math.random() * 360, rotV: (Math.random() - 0.5) * 6, opacity: 1 });
+  }
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+      ctx.globalAlpha = p.opacity; ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+      p.x += p.vx; p.y += p.vy; p.rot += p.rotV; p.vy += 0.05;
+      if (frame > 80) p.opacity -= 0.015;
+    });
+    frame++;
+    if (frame < 140) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+
+function escapeHtml(text) {
+  if (!text) return '';
+  return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// ═══════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════
+async function init() {
+  const r = await fetch('/api/me', { credentials: 'include' });
+  const d = await r.json();
+  if (!d.logged_in) {
+    window.location.href = '/auth';
+    return;
+  }
+  myUserId = d.user_id;
+  document.getElementById('sEmail').textContent = d.email;
+  document.getElementById('sAvatar').textContent = d.email[0].toUpperCase();
+  sessionStorage.setItem('user_id', d.user_id);
+
+  await Promise.all([loadProgress(), loadStreak(), loadActivity(), loadBadges(), loadUserStats()]);
+  buildSidebar();
+  showAnalytics();
+  showDailyQuote();
+  loadUnreadCount();
+}
+
+
+
+function toggleChatbot() {
+  const box = document.getElementById("chatbotBox");
+  
+  if (box.style.display === "block") {
+    box.style.display = "none";
+  } else {
+    box.style.display = "block";
+  }
+}
+
+init();
+</script>
+
+
+<!-- CHATBOT -->
+<button id="chatbotBtn" onclick="toggleChatbot()">💬</button>
+<div id="chatbotBox">
+  <iframe src="https://askredo--redowanbhuiyan2.replit.app"></iframe>
+</div>
+</body>
+</html>
