@@ -25,7 +25,7 @@ def now_bd():
     return datetime.now(ZoneInfo("Asia/Dhaka"))
 
 def get_db():
-    conn = psycopg2.connect(DATABASE_URL)
+    conn = psycopg2.connect(DATABASE_URL, sslmode="require")
     conn.cursor_factory = psycopg2.extras.RealDictCursor
     return conn
 
