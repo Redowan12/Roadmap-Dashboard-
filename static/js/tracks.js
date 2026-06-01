@@ -1938,551 +1938,323 @@ window.TRACKS = [{
   color: "#ec4899",
   en: {
     title: "Machine Learning Only",
-    days: "180 days"
+    days: "240 days"
   },
-  phases: [{
-    en: {
-      name: "Phase 1 — Math & Python Foundations",
-      tip: "📐 Intuition first, formulas second. If you understand why, the math becomes easy."
-    },
-    weeks: [{
-      en: "Week 1–4 — Math, Python & Sklearn",
-      days: [{
-        en: "Linear algebra: scalar, vector, matrix. Notation. Why ML uses these."
+  phases: [
+    {
+      en: {
+        name: "Phase 1 — Python & Math Foundations",
+        tip: "📐 Intuition first, formulas second. If you understand why, the math becomes easy."
       },
-      {
-        en: "Vector operations: addition, scalar multiplication, dot product, magnitude, normalization."
-      },
-      {
-        en: "Matrix operations: addition, multiplication, transpose. Rules and when they fail."
-      },
-      {
-        en: "Identity matrix, inverse matrix. Solve linear systems. Geometric meaning."
-      },
-      {
-        en: "Eigenvalues and eigenvectors: intuition. Why PCA uses them."
-      },
-      {
-        en: "Calculus: function, derivative, slope, rate of change. Power rule, chain rule."
-      },
-      {
-        en: "Review Day: Implement dot product, matrix multiply, and gradient manually in NumPy."
-      },
-      {
-        en: "Gradient: derivative for multivariable functions. Direction of steepest ascent."
-      },
-      {
-        en: "Gradient descent intuition: step downhill to minimize loss. Learning rate effect."
-      },
-      {
-        en: "Implement gradient descent for y = x² from scratch. Watch it converge."
-      },
-      {
-        en: "Stats: population vs sample. Mean, median, mode. Variance and standard deviation."
-      },
-      {
-        en: "Distributions: normal, binomial, Poisson. Sample from each using NumPy."
-      },
-      {
-        en: "Probability: P(A), P(A|B), Bayes theorem. Medical test example."
-      },
-      {
-        en: "Review Day: Full math notebook — implement all concepts with NumPy code and visualizations."
-      },
-      {
-        en: "Python: variables, lists, dicts, functions, list comprehensions, lambda."
-      },
-      {
-        en: "NumPy: array creation, indexing, math operations, broadcasting."
-      },
-      {
-        en: "Pandas: DataFrame, read_csv, filter, groupby, merge, fillna."
-      },
-      {
-        en: "Matplotlib and Seaborn: line, scatter, histogram, heatmap, boxplot."
-      },
-      {
-        en: "Sklearn: estimator API — fit(), predict(), score(). Load built-in datasets."
-      },
-      {
-        en: "Train/test split. Leakage. Stratified split for imbalanced classes."
-      },
-      {
-        en: "Review Day: End-to-end Iris pipeline — load, split, train 3 models, compare accuracy."
-      },
-      {
-        en: "Evaluation metrics (classification): accuracy, precision, recall, F1, AUC-ROC."
-      },
-      {
-        en: "Confusion matrix: interpret TP, TN, FP, FN. When precision > recall matters."
-      },
-      {
-        en: "Evaluation metrics (regression): MAE, MSE, RMSE, R-squared. Residual plots."
-      },
-      {
-        en: "Cross-validation: k-fold. cross_val_score(). Stratified k-fold."
-      },
-      {
-        en: "Pipeline: chain preprocessing and model. ColumnTransformer for mixed types."
-      },
-      {
-        en: "Review Day: Full evaluation comparison — 4 classifiers, 3 metrics each, confusion matrix, ROC curve."
-      },
-      {
-        en: "Review Day: Build reusable ML pipeline template. Use for all future projects."
-      }]
-    }]
-  },
-  {
-    en: {
-      name: "Phase 2 — Classical ML Mastery",
-      tip: "🤖 Go deeper on fewer algorithms. One algorithm understood deeply beats 10 run as black boxes."
-    },
-    weeks: [{
-      en: "Week 5–9 — Supervised Learning Deep Dive",
-      days: [{
-        en: "Linear regression from scratch: hypothesis, MSE cost, gradient descent. Compare to sklearn."
-      },
-      {
-        en: "Multiple linear regression: matrix form, OLS solution, assumptions."
-      },
-      {
-        en: "Polynomial regression: PolynomialFeatures. Tradeoff: complexity vs overfitting."
-      },
-      {
-        en: "Ridge (L2): what regularization does. Effect of alpha. Why it does not zero weights."
-      },
-      {
-        en: "Lasso (L1): sparse solution. Feature selection effect. ElasticNet: mix of both."
-      },
-      {
-        en: "Logistic regression from scratch: sigmoid, log loss, gradient update. vs sklearn."
-      },
-      {
-        en: "Review Day: House price regression — baseline, feature engineering, Ridge, Lasso, compare."
-      },
-      {
-        en: "Decision tree from scratch: splitting algorithm, Gini impurity calculation, recursion."
-      },
-      {
-        en: "DT: max_depth, min_samples_split, min_samples_leaf. Effect of each on tree size."
-      },
-      {
-        en: "Random forest: bagging theory. Out-of-bag error. Feature importance. Bootstrap sampling."
-      },
-      {
-        en: "ExtraTrees: more random than RF. When it beats RF."
-      },
-      {
-        en: "AdaBoost: weak learners, weighted voting, sequential training."
-      },
-      {
-        en: "Gradient Boosting: additive model, each tree fits residuals. n_estimators, learning_rate, max_depth."
-      },
-      {
-        en: "Review Day: Titanic — tune DT, RF, GBM with GridSearchCV. Feature importance comparison."
-      },
-      {
-        en: "XGBoost: regularization terms, shrinkage, column sampling, hardware-optimized."
-      },
-      {
-        en: "XGBoost: early stopping, eval_metric, learning curves, xgb.plot_importance()."
-      },
-      {
-        en: "LightGBM: leaf-wise growth, categorical features natively, faster than XGBoost."
-      },
-      {
-        en: "CatBoost: ordered boosting, handles categoricals without encoding."
-      },
-      {
-        en: "Ensemble stacking: meta-learner on top of base models. StackingClassifier."
-      },
-      {
-        en: "Voting: hard voting, soft voting. VotingClassifier with 3+ diverse models."
-      },
-      {
-        en: "Review Day: Kaggle-style competition exercise — beat baseline by 3%+ using ensembles."
-      },
-      {
-        en: "SVM from scratch: support vectors, margin, convex optimization concept."
-      },
-      {
-        en: "SVM kernels: linear, polynomial, RBF. How kernel trick maps to higher dimensions."
-      },
-      {
-        en: "KNN: implement from scratch using distance matrix. Brute force vs KD-tree."
-      },
-      {
-        en: "Naive Bayes: derive with Bayes theorem. Gaussian, Multinomial, Bernoulli variants."
-      },
-      {
-        en: "Hyperparameter tuning: GridSearchCV, RandomizedSearchCV, Optuna (Bayesian)."
-      },
-      {
-        en: "Feature selection: SelectKBest, RFE, Boruta, SHAP-based selection."
-      },
-      {
-        en: "Review Day: Best model for Churn prediction. Full pipeline, tuned, with SHAP explanation."
-      },
-      {
-        en: "Imbalanced data: SMOTE, ADASYN, BorderlineSMOTE. Class weight. Threshold moving."
-      },
-      {
-        en: "Calibration: Platt scaling, isotonic regression. Reliability diagrams."
-      },
-      {
-        en: "Review Day: Fraud detection — imbalanced, calibrated probabilities, threshold analysis."
-      },
-      {
-        en: "Review Day: Regression project — energy consumption. All techniques applied."
-      },
-      {
-        en: "Review Day: Classify text spam using Naive Bayes + TF-IDF pipeline."
-      }]
+      weeks: [
+        {
+          en: "Week 1 — Python Basics",
+          days: [
+            { en: "Python setup: install Python 3, VS Code, extensions. Run your first print('hello world')." },
+            { en: "Variables & data types: int, float, str, bool. Type conversion. f-strings." },
+            { en: "Operators & expressions: arithmetic, comparison, logical. Precedence rules." },
+            { en: "if / elif / else: write 5 programs using conditionals. Nested conditions." },
+            { en: "for loops: range(), iterate over lists. Loop with index using enumerate()." },
+            { en: "while loops: condition-based loops. break, continue, pass. Avoid infinite loops." },
+            { en: "Review Day: Build a number-guessing game using all week 1 concepts." }
+          ]
+        },
+        {
+          en: "Week 2 — Python Intermediate",
+          days: [
+            { en: "Lists: create, index, slice, append, remove, sort, reverse. Nested lists." },
+            { en: "Tuples & sets: immutability, set operations (union, intersection, difference)." },
+            { en: "Dictionaries: key-value pairs, get(), update(), keys(), values(), items()." },
+            { en: "Functions: def, parameters, return, default args, *args, **kwargs." },
+            { en: "List comprehensions: [x*2 for x in range(10) if x%2==0]. Dict comprehensions." },
+            { en: "Lambda functions: lambda x: x**2. Use with map(), filter(), sorted()." },
+            { en: "Review Day: Build a simple student grade manager using lists, dicts, and functions." }
+          ]
+        },
+        {
+          en: "Week 3 — Python Advanced + OOP",
+          days: [
+            { en: "File I/O: open(), read(), write(), with statement. Read a CSV manually line by line." },
+            { en: "Error handling: try/except/finally. Raise custom exceptions. Common error types." },
+            { en: "Modules & imports: import, from x import y, __name__=='__main__'. os, sys, math." },
+            { en: "OOP basics: class, __init__, self, instance variables, methods." },
+            { en: "OOP advanced: inheritance, super(), method overriding, @staticmethod, @classmethod." },
+            { en: "Iterators & generators: __iter__, __next__, yield. Memory-efficient loops." },
+            { en: "Review Day: Build a Bank Account class with deposit, withdraw, and transaction history." }
+          ]
+        },
+        {
+          en: "Week 4 — NumPy & Pandas",
+          days: [
+            { en: "NumPy: array creation — np.array(), np.zeros(), np.ones(), np.arange(), np.linspace()." },
+            { en: "NumPy: indexing, slicing, boolean masking, fancy indexing, reshaping." },
+            { en: "NumPy: math ops — add, multiply, dot product, broadcasting rules." },
+            { en: "Pandas: Series and DataFrame creation. read_csv(), head(), info(), describe()." },
+            { en: "Pandas: filtering, loc[], iloc[], adding/dropping columns, rename()." },
+            { en: "Pandas: groupby(), merge(), concat(), fillna(), dropna(), value_counts()." },
+            { en: "Review Day: Load Titanic dataset, clean it, and answer 5 analysis questions." }
+          ]
+        },
+        {
+          en: "Week 5 — Visualization & Math",
+          days: [
+            { en: "Matplotlib: line, scatter, bar, histogram. Labels, titles, legends, subplots." },
+            { en: "Seaborn: heatmap, boxplot, pairplot, violin plot. Style themes." },
+            { en: "Linear algebra: scalar, vector, matrix. Notation. Why ML uses these." },
+            { en: "Vector ops: addition, scalar multiply, dot product, magnitude, normalization." },
+            { en: "Matrix ops: addition, multiplication, transpose. Identity matrix, inverse." },
+            { en: "Calculus: derivative, chain rule, gradient — direction of steepest ascent." },
+            { en: "Review Day: Implement dot product, matrix multiply, and gradient manually in NumPy." }
+          ]
+        },
+        {
+          en: "Week 6 — Statistics & Probability",
+          days: [
+            { en: "Stats: population vs sample. Mean, median, mode. Variance, standard deviation." },
+            { en: "Distributions: normal, binomial, Poisson. Sample from each using NumPy." },
+            { en: "Probability: P(A), P(A|B), Bayes theorem. Medical test example." },
+            { en: "Gradient descent intuition: step downhill to minimize loss. Learning rate effect." },
+            { en: "Implement gradient descent for y = x² from scratch. Watch it converge." },
+            { en: "Eigenvalues & eigenvectors: intuition. Why PCA uses them." },
+            { en: "Review Day: Full math notebook — all concepts with NumPy code and visualizations." }
+          ]
+        },
+        {
+          en: "Week 7 — Sklearn & ML Foundations",
+          days: [
+            { en: "Sklearn: estimator API — fit(), predict(), score(). Load built-in datasets." },
+            { en: "Train/test split. Data leakage. Stratified split for imbalanced classes." },
+            { en: "Evaluation (classification): accuracy, precision, recall, F1, AUC-ROC." },
+            { en: "Confusion matrix: TP, TN, FP, FN. When precision matters more than recall." },
+            { en: "Evaluation (regression): MAE, MSE, RMSE, R-squared. Residual plots." },
+            { en: "Cross-validation: k-fold, cross_val_score(), stratified k-fold." },
+            { en: "Review Day: End-to-end Iris pipeline — load, split, train 3 models, compare accuracy." },
+            { en: "Pipeline: chain preprocessing and model. ColumnTransformer for mixed types." },
+            { en: "Review Day: 4 classifiers, 3 metrics each, confusion matrix, ROC curve." }
+          ]
+        }
+      ]
     },
     {
-      en: "Week 10–12 — Unsupervised Learning",
-      days: [{
-        en: "K-Means from scratch: random init, assign clusters, update centroids, convergence."
+      en: {
+        name: "Phase 2 — Classical ML Mastery",
+        tip: "🤖 Go deeper on fewer algorithms. One algorithm understood deeply beats 10 run as black boxes."
       },
-      {
-        en: "Elbow method for k selection. Silhouette score. Inertia vs silhouette tradeoff."
-      },
-      {
-        en: "K-Means++: smarter initialization. MiniBatchKMeans for large datasets."
-      },
-      {
-        en: "Customer segmentation project: RFM analysis + K-Means. Interpret each cluster."
-      },
-      {
-        en: "Hierarchical clustering: agglomerative approach. Linkage: ward, complete, average."
-      },
-      {
-        en: "Dendrogram: read it, choose cut height. Compare to K-Means on same data."
-      },
-      {
-        en: "Review Day: Cluster customers with both methods. Which gives more meaningful segments?"
-      },
-      {
-        en: "DBSCAN: core points, border points, noise. eps and min_samples. No k needed."
-      },
-      {
-        en: "HDBSCAN: hierarchical density. Handles clusters of varying density."
-      },
-      {
-        en: "PCA from scratch: covariance matrix, eigenvectors, project data."
-      },
-      {
-        en: "PCA with sklearn: n_components, explained_variance_ratio_, scree plot."
-      },
-      {
-        en: "t-SNE: non-linear dimensionality reduction for visualization. perplexity parameter."
-      },
-      {
-        en: "UMAP: faster than t-SNE, preserves global structure better."
-      },
-      {
-        en: "Review Day: Reduce MNIST to 2D with PCA, t-SNE, UMAP. Plot colored by digit."
-      },
-      {
-        en: "Anomaly detection: Isolation Forest, One-Class SVM, Local Outlier Factor."
-      },
-      {
-        en: "Association rules: Apriori algorithm. Support, confidence, lift. Market basket analysis."
-      },
-      {
-        en: "Matrix factorization: SVD, NMF. Application to recommendation systems."
-      },
-      {
-        en: "Collaborative filtering: user-user, item-item. Simple recommender from scratch."
-      },
-      {
-        en: "Review Day: Movie recommendation system using matrix factorization."
-      },
-      {
-        en: "Review Day: Anomaly detection on network traffic data. Flag outliers."
-      },
-      {
-        en: "Review Day: Full unsupervised project — cluster, reduce, visualize, interpret. GitHub."
-      }]
-    }]
-  },
-  {
-    en: {
-      name: "Phase 3 — Deep Learning",
-      tip: "🧠 Neural networks are the foundation of modern AI. Understand them at every level — not just the API."
-    },
-    weeks: [{
-      en: "Week 13–17 — Neural Networks & Deep Learning",
-      days: [{
-        en: "Biological neuron → artificial neuron. Perceptron: weights, bias, activation."
-      },
-      {
-        en: "Activation functions: step, sigmoid, tanh, ReLU, Leaky ReLU, ELU, GELU, Softmax."
-      },
-      {
-        en: "Network architecture: input layer, hidden layers, output layer. Universal approximation."
-      },
-      {
-        en: "Forward pass: manual calculation for a 2-layer net on paper."
-      },
-      {
-        en: "Loss functions: MSE, MAE, binary cross-entropy, categorical cross-entropy, Huber."
-      },
-      {
-        en: "Backpropagation: chain rule for partial derivatives. Update each weight."
-      },
-      {
-        en: "Review Day: Implement a 2-layer neural net in NumPy. No Keras. Train on XOR problem."
-      },
-      {
-        en: "Optimizers: SGD (vanilla, momentum, Nesterov). Implement from scratch."
-      },
-      {
-        en: "Adaptive optimizers: Adagrad, RMSProp, Adam. Why Adam is the default."
-      },
-      {
-        en: "Learning rate: too high (diverge), too low (slow). LR schedulers: step, cosine, warmup."
-      },
-      {
-        en: "Keras: Sequential, Dense, compile (optimizer, loss, metrics), fit, evaluate, predict."
-      },
-      {
-        en: "Keras: callbacks — EarlyStopping, ModelCheckpoint, ReduceLROnPlateau."
-      },
-      {
-        en: "MNIST with Keras: 3-layer Dense net, 99% accuracy. Plot learning curves."
-      },
-      {
-        en: "Review Day: MNIST with different architectures — 1 layer vs 5 layers. Compare."
-      },
-      {
-        en: "Overfitting in deep nets: Dropout (randomly zero neurons), L1/L2 weight regularization."
-      },
-      {
-        en: "Batch normalization: normalize activations. Where to place. Effect on training speed."
-      },
-      {
-        en: "Weight initialization: Xavier, He, random. Why wrong init causes vanishing gradients."
-      },
-      {
-        en: "Gradient problems: vanishing (deep nets + sigmoid), exploding (RNNs). Mitigation."
-      },
-      {
-        en: "Convolutional layer: filter, stride, padding, feature map. Edge detection from scratch."
-      },
-      {
-        en: "CNN architecture: Conv2D → BatchNorm → ReLU → MaxPool → Flatten → Dense."
-      },
-      {
-        en: "Review Day: CNN on CIFAR-10. Compare Conv1, Conv2, Conv3 versions. Visualize filters."
-      },
-      {
-        en: "Data augmentation: ImageDataGenerator. Rotation, flip, zoom, shift, brightness."
-      },
-      {
-        en: "Residual connections: skip connections, why they solve vanishing gradients. ResNet."
-      },
-      {
-        en: "Transfer learning: pre-trained EfficientNetB0. Freeze base, train top layers."
-      },
-      {
-        en: "Fine-tuning: unfreeze last N layers, train with very low LR."
-      },
-      {
-        en: "Object detection intro: YOLO concept, bounding boxes, IoU. Not implementation, just understanding."
-      },
-      {
-        en: "Image segmentation intro: semantic vs instance. U-Net architecture concept."
-      },
-      {
-        en: "Review Day: Transfer learning on custom image dataset. Achieve 90%+ accuracy."
-      },
-      {
-        en: "RNNs: sequence problem, hidden state, vanishing gradient over time."
-      },
-      {
-        en: "LSTM: forget gate, input gate, output gate. Why better than vanilla RNN."
-      },
-      {
-        en: "GRU: simpler than LSTM. Often similar performance."
-      },
-      {
-        en: "Time series forecasting: sliding window, stateful vs stateless LSTM."
-      },
-      {
-        en: "Seq2Seq: encoder-decoder architecture. Machine translation concept."
-      },
-      {
-        en: "Review Day: Stock price direction prediction using LSTM. Feature engineering for time series."
-      },
-      {
-        en: "Review Day: Full DL project — image or text. Pick one, do it deeply."
-      }]
+      weeks: [
+        {
+          en: "Week 8–9 — Supervised Learning: Regression & Classification",
+          days: [
+            { en: "Linear regression from scratch: hypothesis, MSE cost, gradient descent. Compare to sklearn." },
+            { en: "Multiple linear regression: matrix form, OLS solution, assumptions." },
+            { en: "Polynomial regression: PolynomialFeatures. Tradeoff: complexity vs overfitting." },
+            { en: "Ridge (L2): what regularization does. Effect of alpha. Why it does not zero weights." },
+            { en: "Lasso (L1): sparse solution. Feature selection effect. ElasticNet: mix of both." },
+            { en: "Logistic regression from scratch: sigmoid, log loss, gradient update. vs sklearn." },
+            { en: "Review Day: House price regression — baseline, feature engineering, Ridge, Lasso, compare." },
+            { en: "Feature engineering: log transform, binning, interaction terms, datetime features." },
+            { en: "Scaling: StandardScaler, MinMaxScaler, RobustScaler. When to use each." },
+            { en: "Encoding: LabelEncoder, OneHotEncoder, OrdinalEncoder. Target encoding." },
+            { en: "Missing values: SimpleImputer, KNNImputer, IterativeImputer. Strategy comparison." },
+            { en: "Overfitting vs underfitting: bias-variance tradeoff. Learning curves." },
+            { en: "Review Day: Full preprocessing pipeline on a messy real-world dataset." },
+            { en: "Review Day: Regression project — energy consumption. All techniques applied." }
+          ]
+        },
+        {
+          en: "Week 10–11 — Tree Models & Ensembles",
+          days: [
+            { en: "Decision tree from scratch: splitting algorithm, Gini impurity calculation, recursion." },
+            { en: "DT: max_depth, min_samples_split, min_samples_leaf. Effect of each on tree size." },
+            { en: "Random forest: bagging theory. Out-of-bag error. Feature importance. Bootstrap sampling." },
+            { en: "ExtraTrees: more random than RF. When it beats RF." },
+            { en: "AdaBoost: weak learners, weighted voting, sequential training." },
+            { en: "Gradient Boosting: additive model, each tree fits residuals. n_estimators, learning_rate, max_depth." },
+            { en: "Review Day: Titanic — tune DT, RF, GBM with GridSearchCV. Feature importance comparison." },
+            { en: "XGBoost: regularization terms, shrinkage, column sampling, hardware-optimized." },
+            { en: "XGBoost: early stopping, eval_metric, learning curves, xgb.plot_importance()." },
+            { en: "LightGBM: leaf-wise growth, categorical features natively, faster than XGBoost." },
+            { en: "CatBoost: ordered boosting, handles categoricals without encoding." },
+            { en: "Ensemble stacking: meta-learner on top of base models. StackingClassifier." },
+            { en: "Voting: hard voting, soft voting. VotingClassifier with 3+ diverse models." },
+            { en: "Review Day: Kaggle-style competition exercise — beat baseline by 3%+ using ensembles." }
+          ]
+        },
+        {
+          en: "Week 12 — SVM, KNN, Naive Bayes & Tuning",
+          days: [
+            { en: "SVM from scratch: support vectors, margin, convex optimization concept." },
+            { en: "SVM kernels: linear, polynomial, RBF. How kernel trick maps to higher dimensions." },
+            { en: "KNN: implement from scratch using distance matrix. Brute force vs KD-tree." },
+            { en: "Naive Bayes: derive with Bayes theorem. Gaussian, Multinomial, Bernoulli variants." },
+            { en: "Hyperparameter tuning: GridSearchCV, RandomizedSearchCV, Optuna (Bayesian)." },
+            { en: "Feature selection: SelectKBest, RFE, Boruta, SHAP-based selection." },
+            { en: "Review Day: Best model for Churn prediction. Full pipeline, tuned, with SHAP explanation." },
+            { en: "Imbalanced data: SMOTE, ADASYN, BorderlineSMOTE. Class weight. Threshold moving." },
+            { en: "Calibration: Platt scaling, isotonic regression. Reliability diagrams." },
+            { en: "Review Day: Fraud detection — imbalanced, calibrated probabilities, threshold analysis." },
+            { en: "Review Day: Classify text spam using Naive Bayes + TF-IDF pipeline." }
+          ]
+        },
+        {
+          en: "Week 13–14 — Unsupervised Learning",
+          days: [
+            { en: "K-Means from scratch: random init, assign clusters, update centroids, convergence." },
+            { en: "Elbow method for k selection. Silhouette score. Inertia vs silhouette tradeoff." },
+            { en: "K-Means++: smarter initialization. MiniBatchKMeans for large datasets." },
+            { en: "Customer segmentation project: RFM analysis + K-Means. Interpret each cluster." },
+            { en: "Hierarchical clustering: agglomerative approach. Linkage: ward, complete, average." },
+            { en: "Dendrogram: read it, choose cut height. Compare to K-Means on same data." },
+            { en: "Review Day: Cluster customers with both methods. Which gives more meaningful segments?" },
+            { en: "DBSCAN: core points, border points, noise. eps and min_samples. No k needed." },
+            { en: "HDBSCAN: hierarchical density. Handles clusters of varying density." },
+            { en: "PCA from scratch: covariance matrix, eigenvectors, project data." },
+            { en: "PCA with sklearn: n_components, explained_variance_ratio_, scree plot." },
+            { en: "t-SNE: non-linear dimensionality reduction for visualization. perplexity parameter." },
+            { en: "UMAP: faster than t-SNE, preserves global structure better." },
+            { en: "Review Day: Reduce MNIST to 2D with PCA, t-SNE, UMAP. Plot colored by digit." },
+            { en: "Anomaly detection: Isolation Forest, One-Class SVM, Local Outlier Factor." },
+            { en: "Association rules: Apriori algorithm. Support, confidence, lift. Market basket analysis." },
+            { en: "Matrix factorization: SVD, NMF. Application to recommendation systems." },
+            { en: "Collaborative filtering: user-user, item-item. Simple recommender from scratch." },
+            { en: "Review Day: Movie recommendation system using matrix factorization." },
+            { en: "Review Day: Anomaly detection on network traffic data. Flag outliers." },
+            { en: "Review Day: Full unsupervised project — cluster, reduce, visualize, interpret. GitHub." }
+          ]
+        }
+      ]
     },
     {
-      en: "Week 18–21 — NLP & Transformers",
-      days: [{
-        en: "NLP pipeline: raw text → tokenize → clean → vectorize → model → output."
+      en: {
+        name: "Phase 3 — Deep Learning",
+        tip: "🧠 Neural networks are the foundation of modern AI. Understand them at every level — not just the API."
       },
-      {
-        en: "Tokenization: word, subword (BPE, WordPiece), character. Sentence tokenization."
-      },
-      {
-        en: "Cleaning: stopwords, punctuation, case normalization. NLTK, spaCy."
-      },
-      {
-        en: "Stemming vs lemmatization: porter stemmer, WordNetLemmatizer. When each matters."
-      },
-      {
-        en: "Bag of words: CountVectorizer. TF-IDF: TfidfVectorizer. Feature matrix."
-      },
-      {
-        en: "Sentiment analysis: TF-IDF + Logistic Regression on IMDB dataset."
-      },
-      {
-        en: "Review Day: Text classification comparison — NB, LR, SVM on same dataset."
-      },
-      {
-        en: "Word embeddings: Word2Vec (Skip-gram, CBOW). Word relationships via arithmetic."
-      },
-      {
-        en: "GloVe: global co-occurrence stats. FastText: subword, handles OOV words."
-      },
-      {
-        en: "spaCy embeddings: en_core_web_md. Sentence similarity. Text clustering."
-      },
-      {
-        en: "Attention mechanism: why RNNs fail at long sequences. Scaled dot product attention."
-      },
-      {
-        en: "Multi-head attention: attend to different aspects simultaneously."
-      },
-      {
-        en: "Positional encoding: inject position into embeddings."
-      },
-      {
-        en: "Review Day: Implement attention from scratch in NumPy. Visualize attention weights."
-      },
-      {
-        en: "Transformer architecture: encoder-decoder, residual connections, layer norm."
-      },
-      {
-        en: "BERT: bidirectional, masked language model. tokenizer, model, output."
-      },
-      {
-        en: "Hugging Face: AutoTokenizer, AutoModel, AutoModelForSequenceClassification."
-      },
-      {
-        en: "Fine-tune BERT on text classification: Trainer API, TrainingArguments."
-      },
-      {
-        en: "GPT architecture: causal (left-to-right). Text generation, temperature, top-k, top-p."
-      },
-      {
-        en: "Prompt engineering: zero-shot, few-shot. System prompts. Chain of thought."
-      },
-      {
-        en: "Review Day: Fine-tuned BERT classifier on news categories dataset. Evaluate carefully."
-      },
-      {
-        en: "LoRA: low-rank adaptation. Why full fine-tuning LLMs is impractical."
-      },
-      {
-        en: "PEFT library: LoRA config, model wrapping, training with small GPU."
-      },
-      {
-        en: "Llama / Mistral: load with bitsandbytes (4-bit quantization). Run locally."
-      },
-      {
-        en: "Evaluate LLMs: BLEU, ROUGE, BERTScore, human eval. When metrics are misleading."
-      },
-      {
-        en: "Review Day: Full NLP project — fine-tune a model, evaluate, deploy as API."
-      },
-      {
-        en: "Review Day: Reproduce a Hugging Face model card. Understand every section."
-      },
-      {
-        en: "Review Day: NLP recap — TF-IDF → embeddings → transformers. Explain the evolution."
-      }]
+      weeks: [
+        {
+          en: "Week 15–17 — Neural Networks & Deep Learning",
+          days: [
+            { en: "Biological neuron → artificial neuron. Perceptron: weights, bias, activation." },
+            { en: "Activation functions: step, sigmoid, tanh, ReLU, Leaky ReLU, ELU, GELU, Softmax." },
+            { en: "Network architecture: input layer, hidden layers, output layer. Universal approximation." },
+            { en: "Forward pass: manual calculation for a 2-layer net on paper." },
+            { en: "Loss functions: MSE, MAE, binary cross-entropy, categorical cross-entropy, Huber." },
+            { en: "Backpropagation: chain rule for partial derivatives. Update each weight." },
+            { en: "Review Day: Implement a 2-layer neural net in NumPy. No Keras. Train on XOR problem." },
+            { en: "Optimizers: SGD (vanilla, momentum, Nesterov). Implement from scratch." },
+            { en: "Adaptive optimizers: Adagrad, RMSProp, Adam. Why Adam is the default." },
+            { en: "Learning rate: too high (diverge), too low (slow). LR schedulers: step, cosine, warmup." },
+            { en: "Keras: Sequential, Dense, compile (optimizer, loss, metrics), fit, evaluate, predict." },
+            { en: "Keras: callbacks — EarlyStopping, ModelCheckpoint, ReduceLROnPlateau." },
+            { en: "MNIST with Keras: 3-layer Dense net, 99% accuracy. Plot learning curves." },
+            { en: "Review Day: MNIST with different architectures — 1 layer vs 5 layers. Compare." },
+            { en: "Overfitting in deep nets: Dropout (randomly zero neurons), L1/L2 weight regularization." },
+            { en: "Batch normalization: normalize activations. Where to place. Effect on training speed." },
+            { en: "Weight initialization: Xavier, He, random. Why wrong init causes vanishing gradients." },
+            { en: "Gradient problems: vanishing (deep nets + sigmoid), exploding (RNNs). Mitigation." },
+            { en: "Convolutional layer: filter, stride, padding, feature map. Edge detection from scratch." },
+            { en: "CNN architecture: Conv2D → BatchNorm → ReLU → MaxPool → Flatten → Dense." },
+            { en: "Review Day: CNN on CIFAR-10. Compare Conv1, Conv2, Conv3 versions. Visualize filters." },
+            { en: "Data augmentation: ImageDataGenerator. Rotation, flip, zoom, shift, brightness." },
+            { en: "Residual connections: skip connections, why they solve vanishing gradients. ResNet." },
+            { en: "Transfer learning: pre-trained EfficientNetB0. Freeze base, train top layers." },
+            { en: "Fine-tuning: unfreeze last N layers, train with very low LR." },
+            { en: "Object detection intro: YOLO concept, bounding boxes, IoU. Not implementation, just understanding." },
+            { en: "Image segmentation intro: semantic vs instance. U-Net architecture concept." },
+            { en: "Review Day: Transfer learning on custom image dataset. Achieve 90%+ accuracy." }
+          ]
+        },
+        {
+          en: "Week 18 — RNNs & Time Series",
+          days: [
+            { en: "RNNs: sequence problem, hidden state, vanishing gradient over time." },
+            { en: "LSTM: forget gate, input gate, output gate. Why better than vanilla RNN." },
+            { en: "GRU: simpler than LSTM. Often similar performance." },
+            { en: "Time series forecasting: sliding window, stateful vs stateless LSTM." },
+            { en: "Seq2Seq: encoder-decoder architecture. Machine translation concept." },
+            { en: "Review Day: Stock price direction prediction using LSTM. Feature engineering for time series." },
+            { en: "Review Day: Full DL project — image or text. Pick one, do it deeply." }
+          ]
+        }
+      ]
     },
     {
-      en: "Week 22–26 — MLOps & Deployment",
-      days: [{
-        en: "MLOps concept: bridge between ML and engineering. Why models fail in production."
+      en: {
+        name: "Phase 4 — NLP & Transformers",
+        tip: "📝 From TF-IDF to Transformers. Understand every step of the evolution."
       },
-      {
-        en: "Experiment tracking: MLflow setup. Log params, metrics, artifacts per run."
+      weeks: [
+        {
+          en: "Week 19–21 — NLP & Transformers",
+          days: [
+            { en: "NLP pipeline: raw text → tokenize → clean → vectorize → model → output." },
+            { en: "Tokenization: word, subword (BPE, WordPiece), character. Sentence tokenization." },
+            { en: "Cleaning: stopwords, punctuation, case normalization. NLTK, spaCy." },
+            { en: "Stemming vs lemmatization: porter stemmer, WordNetLemmatizer. When each matters." },
+            { en: "Bag of words: CountVectorizer. TF-IDF: TfidfVectorizer. Feature matrix." },
+            { en: "Sentiment analysis: TF-IDF + Logistic Regression on IMDB dataset." },
+            { en: "Review Day: Text classification comparison — NB, LR, SVM on same dataset." },
+            { en: "Word embeddings: Word2Vec (Skip-gram, CBOW). Word relationships via arithmetic." },
+            { en: "GloVe: global co-occurrence stats. FastText: subword, handles OOV words." },
+            { en: "spaCy embeddings: en_core_web_md. Sentence similarity. Text clustering." },
+            { en: "Attention mechanism: why RNNs fail at long sequences. Scaled dot product attention." },
+            { en: "Multi-head attention: attend to different aspects simultaneously." },
+            { en: "Positional encoding: inject position into embeddings." },
+            { en: "Review Day: Implement attention from scratch in NumPy. Visualize attention weights." },
+            { en: "Transformer architecture: encoder-decoder, residual connections, layer norm." },
+            { en: "BERT: bidirectional, masked language model. tokenizer, model, output." },
+            { en: "Hugging Face: AutoTokenizer, AutoModel, AutoModelForSequenceClassification." },
+            { en: "Fine-tune BERT on text classification: Trainer API, TrainingArguments." },
+            { en: "GPT architecture: causal (left-to-right). Text generation, temperature, top-k, top-p." },
+            { en: "Prompt engineering: zero-shot, few-shot. System prompts. Chain of thought." },
+            { en: "Review Day: Fine-tuned BERT classifier on news categories dataset. Evaluate carefully." },
+            { en: "LoRA: low-rank adaptation. Why full fine-tuning LLMs is impractical." },
+            { en: "PEFT library: LoRA config, model wrapping, training with small GPU." },
+            { en: "Llama / Mistral: load with bitsandbytes (4-bit quantization). Run locally." },
+            { en: "Evaluate LLMs: BLEU, ROUGE, BERTScore, human eval. When metrics are misleading." },
+            { en: "Review Day: Full NLP project — fine-tune a model, evaluate, deploy as API." },
+            { en: "Review Day: Reproduce a Hugging Face model card. Understand every section." },
+            { en: "Review Day: NLP recap — TF-IDF → embeddings → transformers. Explain the evolution." }
+          ]
+        }
+      ]
+    },
+    {
+      en: {
+        name: "Phase 5 — MLOps & Deployment",
+        tip: "🚀 Building the model is half the job. If you can't deploy and monitor it, it's useless in production."
       },
-      {
-        en: "MLflow model registry: register, stage (staging, production), load by name."
-      },
-      {
-        en: "DVC: data version control. Track large datasets and model files with Git."
-      },
-      {
-        en: "FastAPI: create ML serving API. Pydantic input schema. Predict endpoint."
-      },
-      {
-        en: "Streaming predictions: Server-Sent Events with FastAPI for LLM text streaming."
-      },
-      {
-        en: "Review Day: Serve trained XGBoost + FastAPI. Load from MLflow registry."
-      },
-      {
-        en: "Docker: Dockerfile for Python ML app. Multi-stage builds to reduce image size."
-      },
-      {
-        en: "Docker Compose: API + model server + MLflow. Start everything with one command."
-      },
-      {
-        en: "Deploy to Render/Railway: env vars, Dockerfile deploy, free PostgreSQL."
-      },
-      {
-        en: "Deploy to Hugging Face Spaces: Gradio or Streamlit frontend for your model."
-      },
-      {
-        en: "Monitoring: log predictions, latency, error rate. Prometheus + Grafana concept."
-      },
-      {
-        en: "Data drift: detect when input distribution shifts. Evidently AI library."
-      },
-      {
-        en: "Review Day: Full MLOps pipeline — train, log, register, serve, monitor. Live on Render."
-      },
-      {
-        en: "Capstone planning: define problem, dataset, success metric, deployment target."
-      },
-      {
-        en: "Capstone: EDA and feature engineering. Document all decisions."
-      },
-      {
-        en: "Capstone: Train 5 models. Cross-validate. Build best pipeline."
-      },
-      {
-        en: "Capstone: Hyperparameter tuning with Optuna. SHAP analysis."
-      },
-      {
-        en: "Capstone: FastAPI endpoint. Docker. MLflow tracking."
-      },
-      {
-        en: "Capstone: Deploy to Render. Gradio UI on HF Spaces."
-      },
-      {
-        en: "Capstone: GitHub README. Model card. Dataset card. Write a blog post."
-      },
-      {
-        en: "Review Day: Walk through capstone out loud. Simulate a data science interview."
-      },
-      {
-        en: "Review Day: Review all math, stats, algorithms. Identify and fix remaining gaps."
-      },
-      {
-        en: "Review Day: Mock interview — 5 ML concept questions, 2 coding problems, 1 case study."
-      }]
-    }]
-  }]
+      weeks: [
+        {
+          en: "Week 22–26 — MLOps & Capstone",
+          days: [
+            { en: "MLOps concept: bridge between ML and engineering. Why models fail in production." },
+            { en: "Experiment tracking: MLflow setup. Log params, metrics, artifacts per run." },
+            { en: "MLflow model registry: register, stage (staging, production), load by name." },
+            { en: "DVC: data version control. Track large datasets and model files with Git." },
+            { en: "FastAPI: create ML serving API. Pydantic input schema. Predict endpoint." },
+            { en: "Streaming predictions: Server-Sent Events with FastAPI for LLM text streaming." },
+            { en: "Review Day: Serve trained XGBoost + FastAPI. Load from MLflow registry." },
+            { en: "Docker: Dockerfile for Python ML app. Multi-stage builds to reduce image size." },
+            { en: "Docker Compose: API + model server + MLflow. Start everything with one command." },
+            { en: "Deploy to Render/Railway: env vars, Dockerfile deploy, free PostgreSQL." },
+            { en: "Deploy to Hugging Face Spaces: Gradio or Streamlit frontend for your model." },
+            { en: "Monitoring: log predictions, latency, error rate. Prometheus + Grafana concept." },
+            { en: "Data drift: detect when input distribution shifts. Evidently AI library." },
+            { en: "Review Day: Full MLOps pipeline — train, log, register, serve, monitor. Live on Render." },
+            { en: "Capstone planning: define problem, dataset, success metric, deployment target." },
+            { en: "Capstone: EDA and feature engineering. Document all decisions." },
+            { en: "Capstone: Train 5 models. Cross-validate. Build best pipeline." },
+            { en: "Capstone: Hyperparameter tuning with Optuna. SHAP analysis." },
+            { en: "Capstone: FastAPI endpoint. Docker. MLflow tracking." },
+            { en: "Capstone: Deploy to Render. Gradio UI on HF Spaces." },
+            { en: "Capstone: GitHub README. Model card. Dataset card. Write a blog post." },
+            { en: "Review Day: Walk through capstone out loud. Simulate a data science interview." },
+            { en: "Review Day: Review all math, stats, algorithms. Identify and fix remaining gaps." },
+            { en: "Review Day: Mock interview — 5 ML concept questions, 2 coding problems, 1 case study." }
+          ]
+        }
+      ]
+    }
+  ]
 },
 {
   id: "csharp-dotnet",
