@@ -21,8 +21,6 @@ A full-stack web app to track your developer learning journey across 7 roadmaps.
 
 ---
 
-## 🚀 Deploy to Render.com (Free — Step by Step)
-
 
 ## Tech Stack
 
